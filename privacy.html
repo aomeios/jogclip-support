@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-page="privacy" data-page-lang="en" data-root-gateway="true">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>JogClip - Privacy Policy (Data Not Collected)</title>
+  <meta name="description" content="JogClip Privacy Policy">
+  <link rel="canonical" href="https://aomeios.github.io/jogclip-support/privacy.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/jogclip-support/zh/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/jogclip-support/en/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/jogclip-support/ja/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/jogclip-support/privacy.html">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script src="./assets/site.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/icon.png" alt="JogClip Icon">
+        <span>JogClip</span>
+        <span class="brand-badge">100% On-Device</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">Overview</a>
+        <a href="./index.html#engine">Dual-Engine</a>
+        <a href="./index.html#compare">Why JogClip</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./support.html">Support & FAQ</a>
+        <a href="./privacy.html" class="active">Privacy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="Language Switcher">
+        <a href="./zh/privacy.html" class="lang-btn" data-set-lang="zh">Traditional Chinese</a>
+        <a href="./en/privacy.html" class="lang-btn active" data-set-lang="en">English</a>
+        <a href="./ja/privacy.html" class="lang-btn" data-set-lang="ja">Japanese</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>JogClip Privacy Policy</h1>
+        <p>Last Updated: 2026-12-08 - Applies to JogClip (iOS, Bundle ID <code>com.chris.jogclip</code>) - Contact: <code>aomeios.support@gmail.com</code></p>
+      </div>
+      <article class="prose">
+        <h2>1. Summary: Data Not Collected</h2>
+        <p>JogClip is engineered as a <strong>100% offline, on-device media utility</strong>. We collect <strong>zero personal data</strong>, require <strong>zero user accounts</strong>, upload <strong>zero videos or photos</strong> to any server, and embed <strong>zero third-party advertising or analytics SDKs</strong>. Our Apple App Store Privacy Nutrition Label is officially verified as <strong>Data Not Collected</strong>.</p>
+
+        <h2>2. 100% On-Device Silicon Media Processing</h2>
+        <p>All video playback, keyframe header scanning, bounded 24-thumbnail LRU caching, lossless passthrough muxing, VideoToolbox hardware encoding, and 10-bit HEIF still capture execute strictly on your iPhone or iPad using official Apple frameworks (<code>AVFoundation</code>, <code>VideoToolbox</code>, <code>CoreImage</code>, <code>ImageIO</code>). JogClip only accesses local video files that you explicitly pick via Apple's system <code>PhotosPicker</code> or <code>UIDocumentPicker</code>.</p>
+
+        <h2>3. Container GPS Metadata Scrubbing & Honest OSD Disclosure</h2>
+        <p>When you enable location scrubbing during export, JogClip removes embedded container metadata (such as QuickTime/MP4 <code>ISO6709</code> GPS coordinates and camera serial tags) and re-reads the finished file on-device to verify zero residual location tags remain before displaying a green receipt. <strong>Important Disclosure:</strong> This removes embedded file container tags only; visual text pixels burned directly into video frames (such as dashcam OSD overlays) are not altered.</p>
+
+        <h2>4. Face ID Encrypted Private Workspace</h2>
+        <p>Videos and named A-B cue bookmarks stored in the optional Private Workspace are indexed inside a locally encrypted <strong>SQLCipher (AES-256 WAL)</strong> database protected by iOS Keychain hardware-backed keys (<code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code>) and Apple APFS File Protection, with <code>NSURLIsExcludedFromBackupKey = true</code> so private clips are excluded from automatic cloud backups. Biometric authentication is performed solely by iOS <code>LocalAuthentication</code>; JogClip never accesses raw biometric templates.</p>
+
+        <h2>5. One-Time In-App Purchase (StoreKit 2)</h2>
+        <p><code>JogClip Pro Lifetime</code> (<code>com.chris.jogclip.pro.lifetime</code>, $8.99 USD) is processed directly by Apple via StoreKit 2 signed JWS transactions. JogClip never receives or stores your credit card or billing details.</p>
+
+        <h2>6. Support Contact</h2>
+        <p>If you contact us at <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>, your email address and diagnostic message are used solely to reply to your inquiry and are never sold or shared with third parties.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 JogClip Precision Video Utility (com.chris.jogclip). Official Support: aomeios.support@gmail.com</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./support.html">Support & FAQ</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>
+        <a href="https://github.com/aomeios/jogclip-support/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

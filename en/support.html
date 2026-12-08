@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-page="support" data-page-lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>JogClip - Customer Support & FAQ</title>
+  <meta name="description" content="Direct email assistance with zero account login required, plus instant answers on lossless keyframe trimming, mirror export, 10-bit HDR stills, GPS scrubbing, and Pro Lifetime restore.">
+  <link rel="canonical" href="https://aomeios.github.io/jogclip-support/en/support.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/jogclip-support/zh/support.html">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/jogclip-support/en/support.html">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/jogclip-support/ja/support.html">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/jogclip-support/support.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="../assets/icon.png" alt="JogClip Icon">
+        <span>JogClip</span>
+        <span class="brand-badge">100% On-Device</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">Overview</a>
+        <a href="./index.html#engine">Dual-Engine</a>
+        <a href="./index.html#compare">Why JogClip</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./support.html" class="active">Support & FAQ</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="Language Switcher">
+        <a href="../zh/support.html" class="lang-btn" data-set-lang="zh">Traditional Chinese</a>
+        <a href="./support.html" class="lang-btn active" data-set-lang="en">English</a>
+        <a href="../ja/support.html" class="lang-btn" data-set-lang="ja">Japanese</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>Customer Support & FAQ</h1>
+        <p>Direct email assistance with zero account login required, plus instant answers on lossless keyframe trimming, mirror export, 10-bit HDR stills, GPS scrubbing, and Pro Lifetime restore.</p>
+      </div>
+      <div class="alert-info" role="note">
+        <h3><span>🛡️</span><span>Privacy-First Support Reminder</span></h3>
+        <p>JogClip runs 100% offline on your device with zero cloud servers. When writing to <code>aomeios.support@gmail.com</code>, please share your <strong>iPhone/iPad model, iOS version, source video format (e.g., 4K60 HDR or Dashcam MP4), and steps to reproduce</strong>. Never send passwords or private raw videos.</p>
+      </div>
+      <div class="grid-2" style="margin-bottom: 52px;">
+        <div class="card card-highlight">
+          <div class="card-icon">✉️</div>
+          <h3>Direct Email Support (No Login Needed)</h3>
+          <p>Click below to open a pre-filled diagnostic email, or email <code>aomeios.support@gmail.com</code> directly.</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+            <a class="btn btn-primary" data-mailto-template href="mailto:aomeios.support@gmail.com">Email Support (Pre-Filled Template)</a>
+            <button type="button" class="btn btn-outline" data-copy-email>Copy Email Address</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>Public Issue Tracker & Feature Requests</h3>
+          <p>Report container format edge cases or suggest creator workflow enhancements on GitHub.</p>
+          <div style="margin-top: auto; padding-top: 20px;">
+            <a class="btn btn-outline" href="https://github.com/aomeios/jogclip-support/issues" target="_blank" rel="noopener noreferrer">Open GitHub Issue Tracker ↗</a>
+          </div>
+        </div>
+      </div>
+      <section>
+        <div class="section-header" style="text-align: left; margin: 0 0 20px; max-width: none;">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-search-wrap">
+          <input id="faq-search" type="search" class="faq-search" aria-label="Search FAQ" placeholder="Search topics (e.g., keyframe, passthrough, mirror, HDR, HEIC, GPS, dashcam, Face ID, restore)...">
+        </div>
+        <div class="faq-list">
+          <details id="faq-dual" class="faq-item" open>
+            <summary>1. What is the difference between Instant Lossless Passthrough and Frame-Exact Hardware Cut?</summary>
+            <div class="faq-body"><p><strong>Instant Lossless Passthrough</strong> copies the original compressed video/audio packets directly without re-encoding (< 0.5s, 0% quality loss), snapping cut points to the nearest hardware Sync Sample (I-Frame) and previewing the exact snapped range beforehand. <strong>Frame-Exact Hardware Cut</strong> uses Apple VideoToolbox HEVC hardware acceleration when you require 1-frame millisecond cut precision or physical horizontal mirror export.</p></div>
+          </details>
+          <details id="faq-mirror" class="faq-item">
+            <summary>2. Can JogClip export a physically mirrored video file for dance or sports practice?</summary>
+            <div class="faq-body"><p><strong>Yes.</strong> Unlike players that only flip the preview screen, enabling <strong>Export Mirrored Practice Clip</strong> in JogClip Pro routes through VideoToolbox hardware encoding with an upright-normalized horizontal flip transform so you can share or AirDrop a ready-to-watch mirrored MP4.</p></div>
+          </details>
+          <details id="faq-hdr" class="faq-item">
+            <summary>3. Why do 10-bit 4K HDR stills (.heic) look better than normal screenshots?</summary>
+            <div class="faq-body"><p>Standard iOS screenshots convert HDR frames to 8-bit SDR, blowing out stage lights and sunset highlights. JogClip decodes the exact target frame at 16-bit half-float precision and writes a 10-bit HEIF (<code>.heic</code>) image tagged with the source ITU-R BT.2100 HLG or SMPTE ST 2084 PQ color space.</p></div>
+          </details>
+          <details id="faq-gps" class="faq-item">
+            <summary>4. How does the Verified Container GPS Clean Receipt work—and what about dashcam OSD text?</summary>
+            <div class="faq-body"><p>When <strong>Strip Embedded GPS &amp; Device Metadata</strong> is turned on, JogClip strips container-level ISO6709 location and device tags, then re-inspects the exported file via <code>AVAsset</code> metadata before issuing a green Verified Clean (0 Remaining) receipt. <strong>Honest Limitation:</strong> container scrubbing removes hidden file metadata only; text pixels burned directly into the video image (such as dashcam OSD speed/coordinates) are part of the picture and are not altered.</p></div>
+          </details>
+          <details id="faq-vault" class="faq-item">
+            <summary>5. Are my videos ever locked if I stay on Free or refund Pro?</summary>
+            <div class="faq-body"><p><strong>Never.</strong> Free includes 3 private workspace slots. Regardless of purchase status or downgrade, every video already inside your Face ID Encrypted Private Workspace remains 100% playable and losslessly exportable back to Files or Photos at any time.</p></div>
+          </details>
+          <details id="faq-restore" class="faq-item">
+            <summary>6. How do I restore JogClip Pro Lifetime on a new iPhone or iPad?</summary>
+            <div class="faq-body"><p>JogClip Pro Lifetime (<code>com.chris.jogclip.pro.lifetime</code>, $8.99 USD one-time purchase) has zero recurring subscription fees. Tap <strong>Pro</strong> in the top bar and tap <strong>Restore Purchases</strong> while signed into the same Apple ID.</p></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="copy-toast" class="toast" role="status" aria-live="polite">✓ Copied email: aomeios.support@gmail.com</div>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 JogClip Precision Video Utility (com.chris.jogclip). Official Support: aomeios.support@gmail.com</div>
+      <div class="footer-links">
+        <a href="./index.html">Overview</a>
+        <a href="./support.html">Support & FAQ</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>
+        <a href="https://github.com/aomeios/jogclip-support/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

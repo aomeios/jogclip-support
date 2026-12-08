@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="privacy" data-page-lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>JogClip - プライバシーポリシー（データ収集なし）</title>
+  <meta name="description" content="JogClip プライバシーポリシー">
+  <link rel="canonical" href="https://aomeios.github.io/jogclip-support/ja/privacy.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/jogclip-support/zh/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/jogclip-support/en/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/jogclip-support/ja/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/jogclip-support/privacy.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="../assets/icon.png" alt="JogClip Icon">
+        <span>JogClip</span>
+        <span class="brand-badge">完全オフライン</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">概要</a>
+        <a href="./index.html#engine">デュアルエンジン</a>
+        <a href="./index.html#compare">選ばれる理由</a>
+        <a href="./index.html#pricing">買い切り料金</a>
+        <a href="./support.html">サポート・FAQ</a>
+        <a href="./privacy.html" class="active">プライバシー</a>
+        <a href="./terms.html">利用規約</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="Language Switcher">
+        <a href="../zh/privacy.html" class="lang-btn" data-set-lang="zh">繁體中文</a>
+        <a href="../en/privacy.html" class="lang-btn" data-set-lang="en">English</a>
+        <a href="./privacy.html" class="lang-btn active" data-set-lang="ja">日本語</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>JogClip プライバシーポリシー</h1>
+        <p>最終更新日：2026-12-08 ・ 対象アプリ：JogClip（iOS、Bundle ID <code>com.chris.jogclip</code>）・ お問い合わせ：<code>aomeios.support@gmail.com</code></p>
+      </div>
+      <article class="prose">
+        <h2>1. 要約：個人データの収集ゼロ（Data Not Collected）</h2>
+        <p>JogClip は<strong>100%端末内オフラインで完結する動画ユーティリティ</strong>です。<strong>アカウント登録不要、個人データの収集ゼロ、外部サーバーへの動画送信ゼロ、広告SDK・追跡アナリティクスSDKの組み込みゼロ</strong>で設計されており、App Store プライバシー表示は<strong>「データ収集なし（Data Not Collected）」</strong>として公開されています。</p>
+
+        <h2>2. 端末内純正チップによるメディア処理</h2>
+        <p>コマ送り再生、キーフレーム走査、最大24枚のサムネイルキャッシュ、無劣化パススルー出力、VideoToolbox ハードウェア反転出力、10-bit HEIF 静止画切り出しのすべては、お客様がシステムピッカー（写真／ファイル）で明示的に選択した端末内ファイルに対してのみ実行されます。</p>
+
+        <h2>3. GPS位置情報メタデータ削除と焼き込み文字に関する明示</h2>
+        <p>書き出し時に位置情報削除を有効にすると、コンテナ内の <code>ISO6709</code> GPS座標および端末タグを除去し、端末内で出力ファイルを再検証して残り0件を確認した上で検証レシートを表示します。<strong>制限事項の明示：</strong>本機能はファイル内部のメタデータのみを削除するものであり、ドラレコ等の映像ピクセルに直接焼き込まれた文字情報は変更しません。</p>
+
+        <h2>4. Face ID 暗号化プライベートワークスペース</h2>
+        <p>プライベートワークスペースの索引としおりデータは <strong>SQLCipher（AES-256 WAL）</strong> で暗号化され、鍵は iOS Keychain（<code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code>）および APFS ファイル保護で守られます。また <code>NSURLIsExcludedFromBackupKey = true</code> によりクラウド自動バックアップから除外されます。生体認証は iOS の <code>LocalAuthentication</code> が処理し、当アプリが生体情報そのものにアクセスすることはありません。</p>
+
+        <h2>5. 買い切りアプリ内課金（StoreKit 2）</h2>
+        <p><code>JogClip Pro 買い切り永久版</code>（<code>com.chris.jogclip.pro.lifetime</code>、¥1,400 / $8.99 USD）の決済は Apple の StoreKit 2 によって直接処理され、当アプリがクレジットカード情報等を取得・保存することはありません。</p>
+
+        <h2>6. お問い合わせ窓口</h2>
+        <p><a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a> 宛にお送りいただいたメール内容は、サポート回答のみに使用し、第三者へ提供・販売することはありません。</p>
+      </article>
+    </div>
+  </main>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 JogClip コマ送り・無劣化動画カッター (com.chris.jogclip). サポート：aomeios.support@gmail.com</div>
+      <div class="footer-links">
+        <a href="./index.html">概要</a>
+        <a href="./support.html">サポート・FAQ</a>
+        <a href="./privacy.html">プライバシー</a>
+        <a href="./terms.html">利用規約</a>
+        <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>
+        <a href="https://github.com/aomeios/jogclip-support/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

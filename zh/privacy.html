@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-page="privacy" data-page-lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>JogClip - 隱私權政策（零資料蒐集 Data Not Collected）</title>
+  <meta name="description" content="JogClip 隱私權政策">
+  <link rel="canonical" href="https://aomeios.github.io/jogclip-support/zh/privacy.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/jogclip-support/zh/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/jogclip-support/en/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/jogclip-support/ja/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/jogclip-support/privacy.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="../assets/icon.png" alt="JogClip Icon">
+        <span>JogClip</span>
+        <span class="brand-badge">100% 本機離線</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">功能總覽</a>
+        <a href="./index.html#engine">雙引擎架構</a>
+        <a href="./index.html#compare">為何選 JogClip</a>
+        <a href="./index.html#pricing">買斷方案</a>
+        <a href="./support.html">客服與 FAQ</a>
+        <a href="./privacy.html" class="active">隱私權政策</a>
+        <a href="./terms.html">使用條款</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="Language Switcher">
+        <a href="./privacy.html" class="lang-btn active" data-set-lang="zh">繁體中文</a>
+        <a href="../en/privacy.html" class="lang-btn" data-set-lang="en">English</a>
+        <a href="../ja/privacy.html" class="lang-btn" data-set-lang="ja">日本語</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>JogClip 隱私權政策</h1>
+        <p>最後更新日期：2026-12-08 ・ 適用產品：JogClip（iOS，Bundle ID <code>com.chris.jogclip</code>）・ 聯絡信箱：<code>aomeios.support@gmail.com</code></p>
+      </div>
+      <article class="prose">
+        <h2>1. 核心摘要：零資料蒐集（Data Not Collected）</h2>
+        <p>JogClip 採用 <strong>100% 本機離線架構</strong>。本應用程式<strong>不設帳號系統、不蒐集任何個人識別資訊、絕不上傳任何影片或照片至外部伺服器、亦不內建任何第三方廣告或追蹤分析 SDK</strong>。App Store 隱私權營養標籤正式登錄為 <strong>「未收集資料（Data Not Collected）」</strong>。</p>
+
+        <h2>2. 100% 裝置端官方晶片媒體處理</h2>
+        <p>所有影片解碼、關鍵影格標頭掃描、上限 24 張低解析縮圖快取、無損直通切片、VideoToolbox 硬體鏡像編碼與 10-bit HEIF 劇照擷取，均 100% 於您的 iPhone／iPad 本機透過 Apple 官方晶片框架執行，且僅存取您透過系統 <code>PhotosPicker</code> 或檔案選擇器主動授權之本機自有檔案。</p>
+
+        <h2>3. 容器 GPS 定位剝離驗證與畫面烙印誠實揭露</h2>
+        <p>當您開啟去定位匯出時，JogClip 會剝離檔案容器內嵌之 <code>ISO6709</code> GPS 座標與機身識別標籤，並於本機重新檢驗成品確認 0 殘留後始簽發綠色清零收據。<strong>重要誠實揭露：</strong>本功能僅清除檔案容器內嵌隱藏 Metadata 標籤；行車記錄器等設備直接烙印於畫面像素上之文字並不會被改變。</p>
+
+        <h2>4. Face ID 本機加密私密工作區</h2>
+        <p>存入私密工作區之索引與命名書籤皆儲存在以 <strong>SQLCipher（AES-256 WAL）</strong> 加密之本機資料庫中，金鑰由 iOS Keychain 硬體保護（<code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code>）並搭配 APFS 硬體檔案保護與 <code>NSURLIsExcludedFromBackupKey = true</code> 排除雲端自動備份。生物辨識完全交由 iOS 系統 <code>LocalAuthentication</code> 執行，JogClip 絕不觸碰任何生物特徵原始資料。</p>
+
+        <h2>5. 一次買斷內購（StoreKit 2）</h2>
+        <p><code>JogClip Pro 永久專業版</code>（<code>com.chris.jogclip.pro.lifetime</code>，NT$ 290／$8.99 USD）完全由 Apple 官方 StoreKit 2 處理交易與 JWS 憑證驗簽，本應用絕不經手任何信用卡或付款資料。</p>
+
+        <h2>6. 客服聯繫方式</h2>
+        <p>若您主動寄信至 <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>，您提供的信箱與問題描述僅供回覆該次客服諮詢使用，絕不轉作行銷或提供予任何第三方。</p>
+      </article>
+    </div>
+  </main>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 JogClip 觸覺飛梭無損剪輯工具 (com.chris.jogclip). 官方客服：aomeios.support@gmail.com</div>
+      <div class="footer-links">
+        <a href="./index.html">功能總覽</a>
+        <a href="./support.html">客服與 FAQ</a>
+        <a href="./privacy.html">隱私權政策</a>
+        <a href="./terms.html">使用條款</a>
+        <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>
+        <a href="https://github.com/aomeios/jogclip-support/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

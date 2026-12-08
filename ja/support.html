@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja" data-page="support" data-page-lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>JogClip - カスタマーサポート＆よくある質問（FAQ）</title>
+  <meta name="description" content="ログイン不要でメールサポートへ直接お問い合わせいただけます。無劣化カット、左右反転書き出し、10-bit HDR 静止画、GPS位置情報削除、購入復元についてのFAQも検索できます。">
+  <link rel="canonical" href="https://aomeios.github.io/jogclip-support/ja/support.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/jogclip-support/zh/support.html">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/jogclip-support/en/support.html">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/jogclip-support/ja/support.html">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/jogclip-support/support.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="../assets/icon.png" alt="JogClip Icon">
+        <span>JogClip</span>
+        <span class="brand-badge">完全オフライン</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">概要</a>
+        <a href="./index.html#engine">デュアルエンジン</a>
+        <a href="./index.html#compare">選ばれる理由</a>
+        <a href="./index.html#pricing">買い切り料金</a>
+        <a href="./support.html" class="active">サポート・FAQ</a>
+        <a href="./privacy.html">プライバシー</a>
+        <a href="./terms.html">利用規約</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="Language Switcher">
+        <a href="../zh/support.html" class="lang-btn" data-set-lang="zh">繁體中文</a>
+        <a href="../en/support.html" class="lang-btn" data-set-lang="en">English</a>
+        <a href="./support.html" class="lang-btn active" data-set-lang="ja">日本語</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>カスタマーサポート＆よくある質問</h1>
+        <p>ログイン不要でメールサポートへ直接お問い合わせいただけます。無劣化カット、左右反転書き出し、10-bit HDR 静止画、GPS位置情報削除、購入復元についてのFAQも検索できます。</p>
+      </div>
+      <div class="alert-info" role="note">
+        <h3><span>🛡️</span><span>プライバシー重視のサポート案内</span></h3>
+        <p>JogClip は完全オフライン動作のため、開発者側にお客様の動画データは一切送信されません。<code>aomeios.support@gmail.com</code> へお問い合わせの際は、<strong>端末モデル、iOS バージョン、動画形式（例：4K60 HDR / ドラレコ MP4）、再現手順</strong>のみをお知らせください。</p>
+      </div>
+      <div class="grid-2" style="margin-bottom: 52px;">
+        <div class="card card-highlight">
+          <div class="card-icon">✉️</div>
+          <h3>メールで直接問い合わせる（ログイン不要）</h3>
+          <p>下のボタンからテンプレート付きメールを開くか、<code>aomeios.support@gmail.com</code> までご連絡ください。</p>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+            <a class="btn btn-primary" data-mailto-template href="mailto:aomeios.support@gmail.com">サポートへメール送信（テンプレート）</a>
+            <button type="button" class="btn btn-outline" data-copy-email>メールアドレスをコピー</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛠️</div>
+          <h3>公開 Issue トラッカー＆機能リクエスト</h3>
+          <p>GitHub Issues でも不具合報告や新機能のご要望を受け付けています。</p>
+          <div style="margin-top: auto; padding-top: 20px;">
+            <a class="btn btn-outline" href="https://github.com/aomeios/jogclip-support/issues" target="_blank" rel="noopener noreferrer">GitHub Issue Tracker を開く ↗</a>
+          </div>
+        </div>
+      </div>
+      <section>
+        <div class="section-header" style="text-align: left; margin: 0 0 20px; max-width: none;">
+          <h2>よくある質問（FAQ）</h2>
+        </div>
+        <div class="faq-search-wrap">
+          <input id="faq-search" type="search" class="faq-search" aria-label="Search FAQ" placeholder="キーワード検索（例：キーフレーム、無劣化、左右反転、HDR、HEIC、GPS、ドラレコ、Face ID、復元）...">
+        </div>
+        <div class="faq-list">
+          <details id="faq-dual" class="faq-item" open>
+            <summary>1. 「無劣化パススルー」と「1フレーム精密モード」の違いは何ですか？</summary>
+            <div class="faq-body"><p><strong>爆速・無劣化パススルー</strong>は映像・音声を再エンコードせずそのまま高速コピー（約0.5秒・画質劣化ゼロ）する方式で、前後の有効なキーフレーム（I-Frame）に吸着し、実際の出力区間を事前にプレビュー表示します。1フレーム単位の厳密なカット位置や「左右反転のまま書き出し」が必要な場合は、自動的に Apple <strong>VideoToolbox ハードウェアモード</strong>で高画質出力します。</p></div>
+          </details>
+          <details id="faq-mirror" class="faq-item">
+            <summary>2. 左右反転したダンス練習動画を、反転したままファイルとして保存できますか？</summary>
+            <div class="faq-body"><p><strong>はい、可能です。</strong>再生画面だけ反転するプレイヤーとは異なり、JogClip Pro で<strong>「左右反転のまま練習動画を書き出す」</strong>をオンにすると、縦動画の向きも正しく保ったまま左右反転されたMP4動画を高速出力し、そのままAirDropやSNS・練習グループへ共有できます。</p></div>
+          </details>
+          <details id="faq-hdr" class="faq-item">
+            <summary>3. なぜ通常のスクリーンショットより 10-bit 4K HDR 静止画切り出し (.heic) の方が綺麗なのですか？</summary>
+            <div class="faq-body"><p>標準のスクリーンショットでは HDR 映像が 8-bit SDR に変換されるため、ライブ照明や空のハイライトが白飛びしてしまいます。JogClip は対象フレームを 16-bit 浮動小数点精度でデコードし、元の HLG / PQ 色空間を保持した <strong>10-bit HEIF (<code>.heic</code>)</strong> として切り出します。</p></div>
+          </details>
+          <details id="faq-gps" class="faq-item">
+            <summary>4. GPS位置情報削除レシートの仕組みと、ドラレコの画面内文字についての注意点は？</summary>
+            <div class="faq-body"><p>位置情報削除をオンにすると、コンテナ内の <code>ISO6709</code> GPS座標や端末識別タグを除去した後、出力ファイルを再検査して残り0件を確認できた場合のみ緑の検証済みレシートを発行します（万一残存時は出力ファイルを自動破棄）。<strong>ご注意：</strong>削除対象はファイル内部の隠しメタデータのみであり、ドライブレコーダー等で映像ピクセル自体に焼き込まれた日時・座標文字は変更されません。</p></div>
+          </details>
+          <details id="faq-vault" class="faq-item">
+            <summary>5. 無料版のまま、または機種変更時に暗号化ワークスペース内の動画がロックされませんか？</summary>
+            <div class="faq-body"><p><strong>一切ロックされません。</strong>無料版でも3本まで利用でき、課金状態にかかわらず保存済みの動画は100%いつでも再生・無劣化でのファイル書き出しが可能です。なお、プライバシー保護のためクラウド自動バックアップ対象外となっていますので、アプリ削除前には必要な動画を「写真」または「ファイル」へ書き出してください。</p></div>
+          </details>
+          <details id="faq-restore" class="faq-item">
+            <summary>6. 機種変更や再インストール後に Pro 買い切り版を復元するには？</summary>
+            <div class="faq-body"><p><code>JogClip Pro 買い切り永久版</code>（<code>com.chris.jogclip.pro.lifetime</code>、¥1,400）は一度の購入で永久にご利用いただけます。購入時と同じ Apple ID でサインインした状態で、画面右上の<strong>「Pro」</strong>から<strong>「購入を復元する」</strong>をタップしてください。</p></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="copy-toast" class="toast" role="status" aria-live="polite">✓ コピーしました：aomeios.support@gmail.com</div>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 JogClip コマ送り・無劣化動画カッター (com.chris.jogclip). サポート：aomeios.support@gmail.com</div>
+      <div class="footer-links">
+        <a href="./index.html">概要</a>
+        <a href="./support.html">サポート・FAQ</a>
+        <a href="./privacy.html">プライバシー</a>
+        <a href="./terms.html">利用規約</a>
+        <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>
+        <a href="https://github.com/aomeios/jogclip-support/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
