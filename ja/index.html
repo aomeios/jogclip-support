@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ja" data-page="index" data-page-lang="ja">
+<html lang="ja" data-page="index" data-page-lang="ja" data-asset-prefix="../assets">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
-  <title>JogClip - 高精度コマ送り・左右反転ABリピート＆0.5秒無劣化動画カッター</title>
-  <meta name="description" content="JogClip は完全オフライン動作の iOS 向け触覚ジョグコマ送りプレイヤー × 0.1倍速ミラー区間リピート＆反転動画書き出し × 0.5秒再エンコードなし無劣化マルチカット × 10-bit 4K HDR 静止画切り出し × GPS位置情報削除証明レシート × Face ID 暗号化ワークスペースです。¥1,400 買い切り。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>JogClip - 高精度コマ送り・左右反転ABリピート＆無劣化動画カッター</title>
+  <meta name="description" content="JogClip は完全オフライン動作の iOS 向け触覚ジョグコマ送りプレイヤー × 0.1倍速ミラー区間リピート＆反転動画書き出し × 再エンコードなし無劣化マルチカット × 10-bit 4K HDR 静止画切り出し × GPS位置情報削除証明レシート × Face ID 暗号化ワークスペースです。Pro は買い切りです。">
   <link rel="canonical" href="https://aomeios.github.io/jogclip-support/ja/">
   <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/jogclip-support/zh/">
   <link rel="alternate" hreflang="en" href="https://aomeios.github.io/jogclip-support/en/">
@@ -17,6 +17,11 @@
   <script src="../assets/site.js" defer></script>
 </head>
 <body>
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="aurora-blob aurora-blob-a"></span>
+    <span class="aurora-blob aurora-blob-b"></span>
+    <span class="aurora-blob aurora-blob-c"></span>
+  </div>
   <header class="navbar">
     <div class="nav-inner">
       <a href="./index.html" class="brand">
@@ -26,6 +31,7 @@
       </a>
       <nav class="nav-links">
         <a href="./index.html" class="active">概要</a>
+        <a href="./index.html#playground">ライブデモ</a>
         <a href="./index.html#engine">デュアルエンジン</a>
         <a href="./index.html#compare">選ばれる理由</a>
         <a href="./index.html#pricing">買い切り料金</a>
@@ -43,9 +49,11 @@
   <main>
     <section class="hero">
       <div class="container">
-        <img src="../assets/icon.png" alt="JogClip App Icon" class="hero-icon">
-        <div><span class="eyebrow">0.5秒再エンコードなし無劣化カット ・ 左右反転リピート＆反転動画保存 ・ 10-bit 4K HDR 静止画切り出し ・ ¥1,400 買い切り</span></div>
-        <h1>15GBの4K60長尺動画も1コマ単位でピタッと停止。<br><span class="accent-text">再エンコードなし・0.5秒で複数区間を無劣化切り出し。</span></h1>
+        <div class="hero-icon-wrap">
+          <img src="../assets/icon.png" alt="JogClip App Icon" class="hero-icon">
+        </div>
+        <div><span class="eyebrow">v1.0.6 ・ 内蔵1080pダンス／スポーツデモ ・ 16×16極細グリッド ・ Pro十字線 ・ 買い切り</span></div>
+        <h1>コマ送りで動きを確かめる。<br><span class="accent-text">左右反転と A–B リピートで繰り返し練習。</span></h1>
         <p class="hero-sub">ダンス反転練習、ゴルフ・フォーム解析、GoPro/DJI アクションカメラ、推し活ステージ動画の静止画切り出し、ドラレコ映像の位置情報削除に最適。触覚フィードバック付きジョグダイヤルで狙った瞬間に止め、音程そのまま0.1倍速ミラーABリピートや左右反転動画のまま書き出し、白飛びしない10-bit 4K HDR静止画保存まで端末内チップで完結します。</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://apps.apple.com/app/id6844336133" target="_blank" rel="noopener noreferrer">
@@ -60,35 +68,104 @@
           </a>
         </div>
         <div class="trust-strip">
-          <div class="trust-pill"><strong>0.5秒・無劣化マルチカット</strong><span>Apple純正 AVFoundation パススルーで画質劣化ゼロ。キーフレーム吸着区間も事前に透明プレビュー</span></div>
+          <div class="trust-pill"><strong>無劣化マルチカット</strong><span>Apple純正 AVFoundation パススルーで画質劣化ゼロ。キーフレーム吸着区間も事前に透明プレビュー</span></div>
           <div class="trust-pill"><strong>左右反転リピート＋反転書き出し</strong><span>再生時の反転だけでなく、VideoToolbox ハードウェア処理で左右反転のまま練習動画を保存可能</span></div>
           <div class="trust-pill"><strong>10-bit 4K HDR 静止画切り出し</strong><span>白飛び（SDR劣化）を防ぐ 10-bit HEIF (.heic) 出力。Dolby Vision HLG / HDR10 PQ 色域を保持</span></div>
-          <div class="trust-pill"><strong>¥1,400 買い切り（サブスクなし）</strong><span>無料版でも広告ゼロ・透かしゼロ。一度の購入で永久アンロック、保存済み動画のロックも一切なし</span></div>
+          <div class="trust-pill"><strong>Pro の買い切り（サブスクなし）</strong><span>無料版でも広告ゼロ・透かしゼロ。一度の購入で永久アンロック、保存済み動画のロックも一切なし</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground" class="section playground-section" data-reveal data-default-scene="dance">
+      <div class="container">
+        <div class="section-header">
+          <h2>触覚ジョグ＆モーション プレイグラウンド</h2>
+          <p>360°ダイヤルを回し、24スロットタイムラインをドラッグ。ミラー、16×16極細グリッド、6組の十字線、[A]–[B]ループを内蔵1080pデモで体験——アップロード不要。</p>
+        </div>
+        <div class="playground-shell">
+          <div class="demo-scene-tabs" role="tablist" aria-label="デモシーン">
+            <button type="button" class="demo-scene-tab active" data-demo-scene="dance" role="tab">ダンスデモ · 1080p 30fps</button>
+            <button type="button" class="demo-scene-tab" data-demo-scene="sports" role="tab">スポーツデモ · 1080p 60fps</button>
+          </div>
+          <div class="playground-stage-wrap">
+            <div>
+              <div class="jog-video-frame" data-mirror="false">
+                <div class="jog-hud">
+                  <span data-hud-time>F000 · 00:00.00</span>
+                  <span data-hud-speed>1.0x</span>
+                  <span data-hud-mirror>ミラーOFF</span>
+                  <span data-hud-mode>ダンス 30fps</span>
+                </div>
+                <video data-jog-video muted loop playsinline preload="metadata" poster="../assets/demo-dance-poster.jpg" src="../assets/demo-dance.mp4"></video>
+                <div class="jog-grid-overlay is-on" aria-hidden="true"></div>
+                <div class="jog-crosshair-layer" aria-hidden="true"></div>
+              </div>
+              <div class="jog-timeline-wrap">
+                <div class="jog-timeline-bar" aria-label="タイムライン">
+                  <div class="jog-timeline-ab" aria-hidden="true"></div>
+                  <div class="jog-timeline-slots" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="jog-timeline-playhead" style="left: 0%;"></div>
+                </div>
+              </div>
+              <div class="jog-controls-row">
+                <button type="button" class="jog-pill" data-toggle-mirror>🪞 左右反転</button>
+                <button type="button" class="jog-pill" data-toggle-slow>🐢 0.5x</button>
+                <button type="button" class="jog-pill active" data-toggle-grid># 16×16グリッド</button>
+                <button type="button" class="jog-pill" data-toggle-crosshairs>🎯 十字線6組</button>
+                <button type="button" class="jog-pill" data-toggle-lock>🔒 一括ロック</button>
+                <button type="button" class="jog-pill" data-toggle-ab>🔁 [A]–[B]ループ</button>
+              </div>
+              <div class="jog-controls-row jog-step-row">
+                <button type="button" class="jog-pill" data-step-frame="-1">−1F</button>
+                <button type="button" class="jog-pill" data-toggle-play>再生／停止</button>
+                <button type="button" class="jog-pill" data-step-frame="1">+1F</button>
+              </div>
+            </div>
+            <div class="jog-wheel-wrap">
+              <div class="jog-wheel" data-jog-wheel role="slider" aria-label="360度ジョグダイヤル">
+                <div class="jog-wheel-inner">
+                  <div class="jog-wheel-dot"></div>
+                  <span class="jog-wheel-readout">360° JOG</span>
+                  <span class="jog-wheel-delta">+1F</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section" style="padding-top: 24px;">
       <div class="container">
-        <div class="section-header">
-          <h2>片手で直感操作できるオブシディアン・ゴールド編集デッキ</h2>
-          <p>1時間超・15GBの4K60動画でもメモリ使用量は常に 120 MB 未満。キャッシュ肥大化ゼロ、アカウント登録不要、クラウド送信ゼロ。</p>
+        <div class="section-header" data-reveal>
+          <h2>オーロラ・デイライト編集デッキで片手精密操作</h2>
+          <p>v1.0.6 で内蔵実演デモ、無料16×16極細グリッド、85%／100% Fit/Fill没入表示、書き出し履歴の個別削除・一括消去、iPhone Duo＆iPad 2カラム最適化を追加。</p>
         </div>
         <div class="showcase-grid">
-          <div class="device-card">
-            <img src="../assets/screen-player-ja.jpg" width="660" height="1434" alt="触覚ジョグダイヤル＆ミラー区間リピート" loading="lazy">
-            <h3>触覚ジョグダイヤル＆ミラー区間リピート</h3>
-            <p>シーク遅延を抑えるコアレッシング制御、1コマ微調整ギア、400%ズーム、0.1x〜4.0x 音程維持スロー再生。</p>
+          <div class="device-card" data-reveal>
+            <img src="../assets/screen-player-ja.jpg" width="660" height="1434" alt="ジョグダイヤルと24スロットタイムライン" loading="lazy">
+            <h3>ジョグ＆24スロットタイムライン</h3>
+            <p>コアレッシングシーク、±1Fステップ、85%大画面と100%全画面マイクロジョグ。</p>
           </div>
-          <div class="device-card">
-            <img src="../assets/screen-export-ja.jpg" width="660" height="1434" alt="透明デュアルエンジン＆GPS消去証明" loading="lazy">
-            <h3>透明デュアルエンジン＆GPS消去証明</h3>
-            <p>キーフレーム吸着後の出力区間を事前表示し、書き出し後にGPSタグ残り0件を再検証して緑のレシートを発行。</p>
+          <div class="device-card" data-reveal>
+            <img src="../assets/screen-mirror-ja.jpg" width="660" height="1434" alt="左右反転と16x16グリッド" loading="lazy">
+            <h3>反転・グリッド・十字線</h3>
+            <p>無料16×16極細グリッド、最大6組カスタム十字線、1タップ一括ロック。</p>
           </div>
-          <div class="device-card">
-            <img src="../assets/screen-vault-ja.jpg" width="660" height="1434" alt="Face ID 暗号化プライベート領域" loading="lazy">
-            <h3>Face ID 暗号化プライベート領域</h3>
-            <p>SQLCipher AES-256 暗号化、クラウド自動バックアップ除外、バックグラウンド瞬時目隠しシールド搭載。</p>
+          <div class="device-card" data-reveal>
+            <img src="../assets/screen-export-ja.jpg" width="660" height="1434" alt="デュアルエンジンとGPSレシート" loading="lazy">
+            <h3>デュアルエンジン＆GPSレシート</h3>
+            <p>無劣化パススルー／コマ精密カット、履歴の個別削除・一括消去、残り0件GPS検証。</p>
+          </div>
+          <div class="device-card" data-reveal>
+            <img src="../assets/screen-vault-ja.jpg" width="660" height="1434" alt="Face IDワークスペース" loading="lazy">
+            <h3>Face ID領域＆ワイドレイアウト</h3>
+            <p>SQLCipherワークスペース、iPhone Duo折りたたみ／展開、iPad横2カラム。</p>
           </div>
         </div>
       </div>
@@ -109,7 +186,7 @@
           <div class="card">
             <div class="card-icon">⚡</div>
             <h3>無劣化パススルー × 1フレーム精密モード</h3>
-            <p>画質劣化ゼロ・0.5秒の「無劣化パススルー」と、1フレーム単位の精密カット＆反転出力に対応する「VideoToolbox ハードウェアモード」を自在に切替。</p>
+            <p>画質劣化ゼロの「無劣化パススルー」と、1フレーム単位の精密カット＆反転出力に対応する「VideoToolbox ハードウェアモード」を自在に切替。</p>
           </div>
           <div class="card">
             <div class="card-icon">🪞</div>
@@ -140,13 +217,33 @@
         <div class="arch-box">
           <div class="section-header" style="margin-bottom: 18px;">
             <h2>100% Apple純正シリコン直結パイプライン（FFmpeg不使用）</h2>
-            <p>デコード・無劣化結合・ハードウェア再エンコードのすべてをiOS純正フレームワークで処理し、省メモリ（120 MB未満）と高速性を両立。</p>
+            <p>デコード・無劣化結合・再エンコードに iOS 標準のメディア処理を使います。</p>
+          </div>
+          <div class="engine-viz-grid">
+            <div class="engine-viz-card" data-reveal>
+              <h4>キーフレーム磁気スナップ可視化</h4>
+              <div class="snap-demo-track" aria-hidden="true">
+                <span class="snap-iframe"></span><span class="snap-iframe"></span><span class="snap-iframe"></span>
+                <span class="snap-playhead"></span>
+              </div>
+              <p>⚡ パススルー（約0.5秒）はIフレームへ吸着、🎯 コマ精密＋ミラーは任意フレームをカット可能。</p>
+            </div>
+            <div class="engine-viz-card" data-gps-demo data-reveal>
+              <h4>GPSスクラブと検証済みクリーンレシート</h4>
+              <div class="gps-demo-box">
+                <span class="gps-scan-beam" aria-hidden="true"></span>
+                <div class="gps-tag-raw">ISO6709: +25.0330+121.5654</div>
+                <div>➔ コンテナから削除</div>
+                <span class="gps-receipt-badge">✅ 残り0件のGPSタグ — 検証クリーンレシート</span>
+              </div>
+              <button type="button" class="gps-replay-btn" data-replay-gps>スキャンを再生</button>
+            </div>
           </div>
           <div class="engine-steps">
             <div class="engine-step">
               <div class="step-num">Stage 1 - パケットヘッダ高速走査</div>
               <h4>デコードなしキーフレーム検出</h4>
-              <p>AVAssetReaderTrackOutput(nil) でキーフレーム位置を瞬時に走査し、最大24枚のLRUサムネイルプールで省メモリ表示。</p>
+              <p>AVAssetReaderTrackOutput(nil) でキーフレーム位置を走査し、最大24枚のサムネイルを表示します。</p>
             </div>
             <div class="engine-step">
               <div class="step-num">Stage 2 - マイクロ秒整数EDLエンジン</div>
@@ -156,7 +253,7 @@
             <div class="engine-step">
               <div class="step-num">Stage 3 - デュアル書き出しエンジン</div>
               <h4>Passthrough ＆ VideoToolbox</h4>
-              <p>0.5秒無劣化出力と、縦動画の回転二重適用を防ぐ10-bit HEVCハードウェア反転出力を自動ルーティング。</p>
+              <p>無劣化出力と、縦動画の回転二重適用を防ぐ10-bit HEVCハードウェア反転出力を自動ルーティング。</p>
             </div>
             <div class="engine-step">
               <div class="step-num">Stage 4 - 書き出し後の実ファイル再検証</div>
@@ -177,11 +274,11 @@
           <table class="compare-table">
             <thead><tr><th>機能比較</th><th class="col-jogclip">JogClip</th><th>標準「写真」アプリ</th><th>サブスク型クラウド編集アプリ</th><th>一般的な反転ダンスプレイヤー</th></tr></thead>
             <tbody>
-              <tr><td>15GB 4K60 長尺動画の精密シーク</td><td class="col-jogclip">✅ 触覚ジョグダイヤル（RAM 120MB未満）</td><td>短いバーで数十秒飛ぶ</td><td>キャッシュ数十GB肥大化・落ちやすい</td><td>通常スライダーのみ</td></tr>
-              <tr><td>複数区間カット＆不要区間の除去結合</td><td class="col-jogclip">✅ 0.5秒無劣化パススルー＋1F精密モード</td><td>単一トリミングのみ・保存が遅い</td><td>毎回フル再エンコードで画質劣化</td><td>カット書き出し不可</td></tr>
+              <tr><td>動画のコマ送り</td><td class="col-jogclip">✅ 触覚ジョグダイヤル</td><td>短いバーで数十秒飛ぶ</td><td>キャッシュ数十GB肥大化・落ちやすい</td><td>通常スライダーのみ</td></tr>
+              <tr><td>複数区間カット＆不要区間の除去結合</td><td class="col-jogclip">✅ 無劣化パススルー＋1F精密モード</td><td>単一トリミングのみ・保存が遅い</td><td>毎回フル再エンコードで画質劣化</td><td>カット書き出し不可</td></tr>
               <tr><td>左右反転0.1xリピート＋反転動画書き出し</td><td class="col-jogclip">✅ 反転スロー再生も反転MP4書き出しも対応</td><td>反転・ABリピートなし</td><td>重い編集プロジェクト作成が必要</td><td>再生のみ（反転動画の保存不可）</td></tr>
               <tr><td>4K HDR 静止画保存＆GPS削除証明</td><td class="col-jogclip">✅ 10-bit .heic高画質＋残り0件検証レシート</td><td>8-bitスクショ白飛び・GPS残存</td><td>8-bit SDR劣化・クラウド送信懸念</td><td>非対応</td></tr>
-              <tr><td>3年間のコストとプライバシー</td><td class="col-jogclip">✅ 無料（広告ゼロ）または ¥1,400 買い切り</td><td>無料（iCloud連携）</td><td>年間数千〜数万円のサブスク＋追跡SDK</td><td>バナー広告または月額課金</td></tr>
+              <tr><td>3年間のコストとプライバシー</td><td class="col-jogclip">✅ 無料（広告ゼロ）または Pro の買い切り</td><td>無料（iCloud連携）</td><td>年間数千〜数万円のサブスク＋追跡SDK</td><td>バナー広告または月額課金</td></tr>
             </tbody>
           </table>
         </div>
@@ -191,7 +288,7 @@
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-header">
-          <h2>サブスク疲れに終止符を。広告ゼロの無料版、または ¥1,400 買い切り永久版。</h2>
+          <h2>サブスク疲れに終止符を。広告ゼロの無料版、または Pro の買い切り永久版。</h2>
           <p>人質ゼロ（Soft-Limit Grace）ルール：無料版でも広告・透かしは一切入らず、暗号化ワークスペース内の動画がロックされることは永久にありません。</p>
         </div>
         <div class="grid-2">
@@ -201,23 +298,27 @@
             <div class="price-tag">¥0</div>
             <div class="price-note">アカウント登録不要 ・ クレジットカード不要 ・ 完全オフライン</div>
             <ul class="check-list">
-              <li><span>触覚ジョグダイヤル、1コマ送り、ピンチ400%ズーム＆パン表示</span></li>
-              <li><span>左右反転（ミラー）再生 ＆ 0.1x〜4.0x 音程維持スロー再生</span></li>
-              <li><span>単一区間のABリピート ＆ 回数無制限の単一区間無劣化／精密カット</span></li>
-              <li><span>SDR .jpg 静止画切り出し ＆ Face ID 暗号化ワークスペース3本まで無料</span></li>
+              <li><span>内蔵 <strong>1080p ダンス＆スポーツ</strong> オフラインデモ</span></li>
+              <li><span>無料 <strong>16×16</strong> 極細3階層光学グリッド</span></li>
+              <li><span>触覚ジョグ、1コマ送り、<strong>85%／100%</strong> Fit/Fill表示</span></li>
+              <li><span>左右反転再生、0.1x〜4.0xスロー、単一ABリピート</span></li>
+              <li><span>無制限SDR <code>.jpg</code> ＆ <strong>2枚</strong>体験の10-bit 4K HDR <code>.heic</code></span></li>
+              <li><span>書き出し履歴の個別削除（ワークスペース動画はロックされません）</span></li>
+              <li><span>Face IDワークスペース3本 · iPhone Duo＆iPadレイアウト</span></li>
             </ul>
           </div>
           <div class="card card-highlight">
             <span class="plan-pill">一度の購入で永久アンロック ・ 買い切り</span>
             <h3>JogClip Pro 買い切り永久版</h3>
-            <div class="price-tag">¥1,400 <small>買い切り ($8.99 USD / NT$ 290)</small></div>
+            <div class="price-tag">買い切り <small>現在の価格はアプリの Pro 画面と App Store の決済画面でご確認ください。</small></div>
             <div class="price-note">非消耗型アイテム (com.chris.jogclip.pro.lifetime) ・ 月額・年額課金なし</div>
             <ul class="check-list">
-              <li><span>複数ハイライト区間の一括無劣化書き出し ＆ 不要区間カット結合</span></li>
-              <li><span>ハードウェア高速処理による「左右反転のまま」練習動画を書き出し</span></li>
-              <li><span>白飛びしない 10-bit 4K HDR 高画質静止画切り出し (.heic)</span></li>
-              <li><span>埋め込みGPS位置情報・端末タグの自動削除と消去検証済みレシート発行</span></li>
-              <li><span>Face ID 暗号化ワークスペース無制限保存 ＆ 名前付きABしおり無制限登録</span></li>
+              <li><span>最大 <strong>6組</strong>カスタム十字線と1タップ一括ロック</span></li>
+              <li><span>複数ハイライト一括無劣化書き出し ＆ 不要区間カット結合</span></li>
+              <li><span>ミラーMP4ハードウェア書き出しとコマ精密カット</span></li>
+              <li><span>無制限10-bit 4K HDR <code>.heic</code> ＆ <strong>5コマ</strong>バースト</span></li>
+              <li><span>コンテナGPS削除と検証レシート · 履歴 <strong>一括消去</strong></span></li>
+              <li><span>無制限Face IDワークスペース ＆ 名前付きABブックマーク</span></li>
             </ul>
             <div style="margin-top: 20px;">
               <a class="btn btn-primary" style="width: 100%;" href="https://apps.apple.com/app/id6844336133" target="_blank" rel="noopener noreferrer">
@@ -226,6 +327,18 @@
             </div>
           </div>
         </div>
+
+        <div class="section-header" style="margin-top: 32px;">
+          <h3 style="margin-bottom: 12px;">料金 FAQ（HDR 無料体験とまとめ切り出し）</h3>
+        </div>
+        <details class="faq-item" open>
+          <summary>無料版の 10-bit 4K HDR <code>.heic</code> は何枚まで？</summary>
+          <div class="faq-body"><p>端末ごとに買い切り不要の <strong>2 枚</strong> まで無料体験できます。SDR の単発 <code>.jpg</code> 切り出しは回数無制限。Pro で HDR 枚数制限は解除されます。</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>Pro の「最大 5 枚のまとめ切り出し」とは？</summary>
+          <div class="faq-body"><p>Pro 購入後、1 回の操作で最大 <strong>5 コマ</strong>を連続保存（ダンスの振付やスイング解析向け）。HDR ソースでは 10-bit 色域の保持を優先します。</p></div>
+        </details>
 
         <div class="sovereignty-banner" id="privacy">
           🛡️ <strong>完全オフライン＆誠実な仕様開示</strong>：JogClip は個人データを一切収集しません（App Store <code>Data Not Collected</code>）。位置情報削除はファイル内部のメタデータ（GPS/EXIF）のみを消去します。ドラレコ等の映像ピクセル自体に焼き込まれた文字は変更されません。サポート窓口：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>。
@@ -244,7 +357,7 @@
         </div>
         <button type="button" class="modal-close" data-close-android-modal aria-label="Close">×</button>
       </div>
-      <p class="modal-lead">検証済み Kotlin Multiplatform 時間軸エンジンと Android Jetpack Media3 ハードウェア処理を組み合わせた Android 版は Phase 3（v1.5）で提供予定です。</p>
+      <p class="modal-lead">検証済み Kotlin Multiplatform EDL、キーフレームスナップ、SQLCipher を Jetpack Media3 と統合——実機 SM-A305 焼き込み検証完了。Android 版は Phase 3（v1.5）を目標としています。</p>
       <div class="modal-steps">
         <div class="modal-step">
           <div class="modal-step-tag">登録不要 ・ メール通知</div>

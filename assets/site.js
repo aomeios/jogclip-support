@@ -55,7 +55,7 @@
         "您好，我需要協助排查以下問題：",
         "",
         "• iOS 版本與裝置型號（如 iOS 18.4 / iPhone 16 Pro）：",
-        "• JogClip 版本號（如 1.0.0）：",
+        "• JogClip 版本號（如 1.0.1）：",
         "• 影片格式／解析度（如 iPhone 4K60 HDR / 行車記錄器 MP4）：",
         "• 操作模式與重現步驟：",
         "",
@@ -68,7 +68,7 @@
         "以下の内容についてサポートをお願いします：",
         "",
         "・iOS バージョンと端末モデル（例：iOS 18.4 / iPhone 16 Pro）：",
-        "・JogClip バージョン（例：1.0.0）：",
+        "・JogClip バージョン（例：1.0.1）：",
         "・動画形式・解像度（例：4K60 HDR / ドラレコ MP4）：",
         "・操作モードと再現手順：",
         "",
@@ -81,7 +81,7 @@
         "Hello JogClip Support,",
         "",
         "- iOS Version & Device Model (e.g., iOS 18.4 / iPhone 16 Pro):",
-        "- JogClip Version (e.g., 1.0.0):",
+        "- JogClip Version (e.g., 1.0.1):",
         "- Source Video Format (e.g., 4K60 Dolby Vision / GoPro HEVC / Dashcam MP4):",
         "- Trim Mode & Steps to Reproduce:",
         "",
@@ -90,6 +90,410 @@
       ].join("\n");
     }
     return "mailto:" + SUPPORT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+
+  function assetPrefix() {
+    var attr = htmlEl.getAttribute("data-asset-prefix");
+    if (attr) return attr;
+    return isRootGateway ? "./assets" : "../assets";
+  }
+
+  function initScrollReveal() {
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced) htmlEl.classList.add("js-anim");
+    else htmlEl.classList.add("js-anim");
+    var nodes = document.querySelectorAll("[data-reveal]");
+    if (!nodes.length || reduced) {
+      for (var i = 0; i < nodes.length; i++) nodes[i].classList.add("is-visible");
+      return;
+    }
+    if (!("IntersectionObserver" in window)) {
+      for (var j = 0; j < nodes.length; j++) nodes[j].classList.add("is-visible");
+      return;
+    }
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("is-visible");
+          obs.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    for (var k = 0; k < nodes.length; k++) obs.observe(nodes[k]);
+  }
+
+  function initGpsDemo() {
+    var box = document.querySelector("[data-gps-demo]");
+    if (!box) return;
+    function runScan() {
+      box.classList.remove("is-scanned");
+      void box.offsetWidth;
+      box.classList.add("is-scanned");
+    }
+  setTimeout(runScan, 600);
+    var replay = box.querySelector("[data-replay-gps]");
+    if (replay) {
+      replay.addEventListener("click", function () {
+        box.classList.remove("is-scanned");
+        requestAnimationFrame(function () {
+          requestAnimationFrame(runScan);
+        });
+      });
+    }
+  }
+
+  function buildGridSvg() {
+    var lines = "";
+    var i;
+    for (i = 1; i < 16; i++) {
+      var pct = (i * 6.25).toFixed(2);
+      var w = i === 8 ? "1.6" : (i === 4 || i === 12 ? "1.1" : "0.65");
+      var op = i === 8 ? "0.95" : (i === 4 || i === 12 ? "0.7" : "0.42");
+      lines += '<line x1="' + pct + '%" y1="0" x2="' + pct + '%" y2="100%" stroke="rgba(255,255,255,' + op + ')" stroke-width="' + w + '"/>';
+      lines += '<line x1="0" y1="' + pct + '%" x2="100%" y2="' + pct + '%" stroke="rgba(255,255,255,' + op + ')" stroke-width="' + w + '"/>';
+    }
+    return '<svg viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">' + lines + "</svg>";
+  }
+
+  function initPlayground() {
+    var root = document.getElementById("playground");
+    if (!root) return;
+    var prefix = assetPrefix();
+    var video = root.querySelector("[data-jog-video]");
+    if (!video) return;
+
+    var defaultScene = root.getAttribute("data-default-scene") || "sports";
+    var state = {
+      scene: defaultScene,
+      fps: defaultScene === "dance" ? 30 : 60,
+      mirror: false,
+      slow: false,
+      grid: true,
+      crosshairsOn: defaultScene === "sports",
+      lock: false,
+      ab: false,
+      wheelDeg: 0,
+      draggingWheel: false,
+      lastWheelAngle: 0,
+      wheelAccum: 0,
+      crosshairs: [
+        { id: 1, x: 22, y: 38, color: "#f59e0b" },
+        { id: 2, x: 48, y: 52, color: "#06b6d4" },
+        { id: 3, x: 72, y: 44, color: "#22c55e" },
+        { id: 4, x: 35, y: 68, color: "#f43f5e" },
+        { id: 5, x: 58, y: 28, color: "#a855f7" },
+        { id: 6, x: 78, y: 72, color: "#fb7185" }
+      ]
+    };
+
+    var frame = root.querySelector(".jog-video-frame");
+    var gridLayer = root.querySelector(".jog-grid-overlay");
+    var chLayer = root.querySelector(".jog-crosshair-layer");
+    var hudTime = root.querySelector("[data-hud-time]");
+    var hudSpeed = root.querySelector("[data-hud-speed]");
+    var hudMirror = root.querySelector("[data-hud-mirror]");
+    var hudMode = root.querySelector("[data-hud-mode]");
+    var playhead = root.querySelector(".jog-timeline-playhead");
+    var abBar = root.querySelector(".jog-timeline-ab");
+    var timelineBar = root.querySelector(".jog-timeline-bar");
+    var wheel = root.querySelector("[data-jog-wheel]");
+    var wheelInner = wheel && wheel.querySelector(".jog-wheel-inner");
+    var wheelDot = wheel && wheel.querySelector(".jog-wheel-dot");
+    var wheelDelta = wheel && wheel.querySelector(".jog-wheel-delta");
+    var wheelReadout = wheel && wheel.querySelector(".jog-wheel-readout");
+    var rafId = 0;
+
+    function applyWheelVisual() {
+      if (!wheel) return;
+      var rot = "rotate(" + state.wheelDeg + "deg)";
+      var upright = "rotate(" + (-state.wheelDeg) + "deg)";
+      wheel.style.transform = rot;
+      if (wheelReadout) wheelReadout.style.transform = upright;
+      if (wheelDelta) wheelDelta.style.transform = upright;
+    }
+
+    function sceneAssets(scene) {
+      return {
+        src: prefix + "/demo-" + scene + ".mp4",
+        poster: prefix + "/demo-" + scene + "-poster.jpg",
+        fps: scene === "dance" ? 30 : 60
+      };
+    }
+
+    function pad(n, w) {
+      var s = String(n);
+      while (s.length < w) s = "0" + s;
+      return s;
+    }
+
+    function formatTimecode(t, fps) {
+      var frame = Math.floor(t * fps + 0.0001);
+      var sec = t % 60;
+      var min = Math.floor(t / 60) % 60;
+      var secStr = sec.toFixed(2);
+      if (secStr.length < 5) secStr = "0" + secStr;
+      return "F" + pad(frame, 3) + " · " + pad(min, 2) + ":" + secStr;
+    }
+
+    function hudMirrorLabel(on) {
+      if (pageLang === "zh") return on ? "鏡像開" : "鏡像關";
+      if (pageLang === "ja") return on ? "ミラーON" : "ミラーOFF";
+      return on ? "Mirror ON" : "Mirror OFF";
+    }
+
+    function hudModeLabel() {
+      if (state.ab) {
+        if (pageLang === "zh") return "A–B 循環";
+        if (pageLang === "ja") return "A–Bループ";
+        return "A–B Loop";
+      }
+      if (state.scene === "dance") {
+        if (pageLang === "zh") return "舞蹈 30fps";
+        if (pageLang === "ja") return "ダンス 30fps";
+        return "Dance 30fps";
+      }
+      if (pageLang === "zh") return "運動 60fps";
+      if (pageLang === "ja") return "スポーツ 60fps";
+      return "Sports 60fps";
+    }
+
+    function applyScene(scene) {
+      var a = sceneAssets(scene);
+      state.scene = scene;
+      state.fps = a.fps;
+      if (scene === "sports") state.crosshairsOn = true;
+      else state.crosshairsOn = false;
+      video.src = a.src;
+      video.poster = a.poster;
+      video.load();
+      syncUi();
+    }
+
+    function syncUi() {
+      if (frame) frame.setAttribute("data-mirror", state.mirror ? "true" : "false");
+      if (gridLayer) {
+        gridLayer.classList.toggle("is-on", state.grid);
+        gridLayer.style.display = state.grid ? "" : "none";
+      }
+      if (chLayer) {
+        chLayer.classList.toggle("is-on", state.crosshairsOn);
+        chLayer.classList.toggle("is-locked", state.lock);
+        chLayer.style.display = state.crosshairsOn ? "" : "none";
+      }
+      if (hudSpeed) hudSpeed.textContent = state.slow ? "0.5x" : "1.0x";
+      if (hudMirror) hudMirror.textContent = hudMirrorLabel(state.mirror);
+      if (hudMode) hudMode.textContent = hudModeLabel();
+      if (abBar) abBar.classList.toggle("is-on", state.ab);
+      video.playbackRate = state.slow ? 0.5 : 1;
+      var pills = root.querySelectorAll(".jog-pill");
+      for (var pi = 0; pi < pills.length; pi++) {
+        var key = pills[pi].getAttribute("data-toggle-mirror") !== null ? "mirror"
+          : pills[pi].getAttribute("data-toggle-slow") !== null ? "slow"
+          : pills[pi].getAttribute("data-toggle-grid") !== null ? "grid"
+          : pills[pi].getAttribute("data-toggle-crosshairs") !== null ? "crosshairsOn"
+          : pills[pi].getAttribute("data-toggle-lock") !== null ? "lock"
+          : pills[pi].getAttribute("data-toggle-ab") !== null ? "ab" : null;
+        if (key) pills[pi].classList.toggle("active", !!state[key]);
+      }
+      var tabs = root.querySelectorAll("[data-demo-scene]");
+      for (var ti = 0; ti < tabs.length; ti++) {
+        tabs[ti].classList.toggle("active", tabs[ti].getAttribute("data-demo-scene") === state.scene);
+      }
+      renderCrosshairs();
+      applyWheelVisual();
+    }
+
+    function displayX(x) {
+      return state.mirror ? 100 - x : x;
+    }
+
+    function crosshairSvg(color, id) {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="' + color + '" stroke-width="2"/><line x1="12" y1="2" x2="12" y2="22" stroke="' + color + '" stroke-width="2"/><line x1="2" y1="12" x2="22" y2="12" stroke="' + color + '" stroke-width="2"/><text x="12" y="16" text-anchor="middle" fill="' + color + '" font-size="7" font-weight="bold">' + id + "</text></svg>";
+    }
+
+    function renderCrosshairs() {
+      if (!chLayer) return;
+      chLayer.innerHTML = "";
+      for (var ci = 0; ci < state.crosshairs.length; ci++) {
+        var ch = state.crosshairs[ci];
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "jog-crosshair";
+        btn.tabIndex = -1;
+        btn.setAttribute("data-ch-id", String(ch.id));
+        btn.style.left = displayX(ch.x) + "%";
+        btn.style.top = ch.y + "%";
+        btn.innerHTML = crosshairSvg(ch.color, ch.id);
+        chLayer.appendChild(btn);
+      }
+    }
+
+    function stepFrame(delta) {
+      var dt = 1 / state.fps;
+      video.pause();
+      video.currentTime = Math.max(0, Math.min(video.duration || 4, video.currentTime + delta * dt));
+      state.wheelDeg += delta * 10;
+      applyWheelVisual();
+      if (wheelDelta) wheelDelta.textContent = (delta > 0 ? "+" : "") + delta + "F";
+    }
+
+    function onWheelAngle(clientX, clientY) {
+      if (!wheel) return;
+      var rect = wheel.getBoundingClientRect();
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+      return Math.atan2(clientY - cy, clientX - cx);
+    }
+
+    function hudTick() {
+      if (!video.duration) {
+        rafId = requestAnimationFrame(hudTick);
+        return;
+      }
+      var t = video.currentTime;
+      if (state.ab) {
+        var a = video.duration * 0.2;
+        var b = video.duration * 0.65;
+        if (t >= b) video.currentTime = a;
+      }
+      if (hudTime) hudTime.textContent = formatTimecode(t, state.fps);
+      if (playhead) playhead.style.left = (t / video.duration) * 100 + "%";
+      rafId = requestAnimationFrame(hudTick);
+    }
+
+    if (gridLayer) gridLayer.innerHTML = buildGridSvg();
+
+    var sceneBtns = root.querySelectorAll("[data-demo-scene]");
+    for (var si = 0; si < sceneBtns.length; si++) {
+      sceneBtns[si].addEventListener("click", function () {
+        applyScene(this.getAttribute("data-demo-scene"));
+      });
+    }
+
+    function bindToggle(attr, key) {
+      var el = root.querySelector("[" + attr + "]");
+      if (!el) return;
+      el.addEventListener("click", function () {
+        state[key] = !state[key];
+        syncUi();
+      });
+    }
+    bindToggle("data-toggle-mirror", "mirror");
+    bindToggle("data-toggle-slow", "slow");
+    bindToggle("data-toggle-grid", "grid");
+    bindToggle("data-toggle-crosshairs", "crosshairsOn");
+    bindToggle("data-toggle-lock", "lock");
+    bindToggle("data-toggle-ab", "ab");
+
+    var playBtn = root.querySelector("[data-toggle-play]");
+    if (playBtn) {
+      playBtn.addEventListener("click", function () {
+        if (video.paused) video.play(); else video.pause();
+      });
+    }
+    var stepBtns = root.querySelectorAll("[data-step-frame]");
+    for (var st = 0; st < stepBtns.length; st++) {
+      stepBtns[st].addEventListener("click", function () {
+        stepFrame(parseInt(this.getAttribute("data-step-frame"), 10));
+      });
+    }
+
+    if (timelineBar) {
+      function scrub(clientX) {
+        var rect = timelineBar.getBoundingClientRect();
+        var p = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+        if (video.duration) video.currentTime = p * video.duration;
+      }
+      timelineBar.addEventListener("click", function (e) { scrub(e.clientX); });
+      timelineBar.addEventListener("pointerdown", function (e) {
+        timelineBar.setPointerCapture(e.pointerId);
+        scrub(e.clientX);
+        function move(ev) { scrub(ev.clientX); }
+        function up() {
+          timelineBar.removeEventListener("pointermove", move);
+          timelineBar.removeEventListener("pointerup", up);
+        }
+        timelineBar.addEventListener("pointermove", move);
+        timelineBar.addEventListener("pointerup", up);
+      });
+    }
+
+    if (wheel) {
+      wheel.addEventListener("pointerdown", function (e) {
+        state.draggingWheel = true;
+        state.lastWheelAngle = onWheelAngle(e.clientX, e.clientY);
+        state.wheelAccum = 0;
+        wheel.setPointerCapture(e.pointerId);
+        video.pause();
+      });
+      wheel.addEventListener("pointermove", function (e) {
+        if (!state.draggingWheel) return;
+        var ang = onWheelAngle(e.clientX, e.clientY);
+        var delta = ang - state.lastWheelAngle;
+        if (delta > Math.PI) delta -= Math.PI * 2;
+        if (delta < -Math.PI) delta += Math.PI * 2;
+        state.lastWheelAngle = ang;
+        state.wheelDeg += delta * (180 / Math.PI);
+        state.wheelAccum += delta * (180 / Math.PI);
+        while (Math.abs(state.wheelAccum) >= 10) {
+          stepFrame(state.wheelAccum > 0 ? 1 : -1);
+          state.wheelAccum += state.wheelAccum > 0 ? -10 : 10;
+        }
+        if (wheelDelta) wheelDelta.textContent = state.wheelAccum >= 0 ? "+1F" : "-1F";
+        applyWheelVisual();
+      });
+      wheel.addEventListener("pointerup", function () { state.draggingWheel = false; });
+      wheel.addEventListener("wheel", function (e) {
+        e.preventDefault();
+        video.pause();
+        stepFrame(e.deltaY > 0 ? 1 : -1);
+      }, { passive: false });
+    }
+
+    if (chLayer) {
+      var dragCh = null;
+      chLayer.addEventListener("pointerdown", function (e) {
+        var btn = e.target.closest(".jog-crosshair");
+        if (!btn || state.lock || !state.crosshairsOn) return;
+        dragCh = parseInt(btn.getAttribute("data-ch-id"), 10);
+        btn.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+      chLayer.addEventListener("pointermove", function (e) {
+        if (!dragCh || !frame) return;
+        var rect = frame.getBoundingClientRect();
+        var x = ((e.clientX - rect.left) / rect.width) * 100;
+        var y = ((e.clientY - rect.top) / rect.height) * 100;
+        x = Math.max(2, Math.min(98, x));
+        y = Math.max(2, Math.min(98, y));
+        var storeX = state.mirror ? 100 - x : x;
+        for (var di = 0; di < state.crosshairs.length; di++) {
+          if (state.crosshairs[di].id === dragCh) {
+            state.crosshairs[di].x = storeX;
+            state.crosshairs[di].y = y;
+            break;
+          }
+        }
+        renderCrosshairs();
+      });
+      chLayer.addEventListener("pointerup", function () { dragCh = null; });
+    }
+
+    applyScene(defaultScene);
+
+    if ("IntersectionObserver" in window) {
+      var visObs = new IntersectionObserver(function (entries) {
+        var vis = entries[0] && entries[0].isIntersecting;
+        if (vis) video.play().catch(function () {});
+        else video.pause();
+      }, { threshold: 0.35 });
+      visObs.observe(root);
+    } else {
+      video.play().catch(function () {});
+    }
+
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(hudTick);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -175,10 +579,16 @@
     }
 
     if (window.location.hash) {
-      var targetFaq = document.querySelector(window.location.hash);
-      if (targetFaq && targetFaq.tagName && targetFaq.tagName.toLowerCase() === "details") {
-        targetFaq.setAttribute("open", "open");
-      }
+      try {
+        var targetFaq = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+        if (targetFaq && targetFaq.tagName && targetFaq.tagName.toLowerCase() === "details") {
+          targetFaq.setAttribute("open", "open");
+        }
+      } catch (_) {}
     }
+
+    initScrollReveal();
+    initGpsDemo();
+    initPlayground();
   });
 })();

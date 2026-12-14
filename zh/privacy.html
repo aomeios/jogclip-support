@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
   <title>JogClip - 隱私權政策（零資料蒐集 Data Not Collected）</title>
   <meta name="description" content="JogClip 隱私權政策">
   <link rel="canonical" href="https://aomeios.github.io/jogclip-support/zh/privacy.html">
@@ -60,7 +60,7 @@
         <p>存入私密工作區之索引與命名書籤皆儲存在以 <strong>SQLCipher（AES-256 WAL）</strong> 加密之本機資料庫中，金鑰由 iOS Keychain 硬體保護（<code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code>）並搭配 APFS 硬體檔案保護與 <code>NSURLIsExcludedFromBackupKey = true</code> 排除雲端自動備份。生物辨識完全交由 iOS 系統 <code>LocalAuthentication</code> 執行，JogClip 絕不觸碰任何生物特徵原始資料。</p>
 
         <h2>5. 一次買斷內購（StoreKit 2）</h2>
-        <p><code>JogClip Pro 永久專業版</code>（<code>com.chris.jogclip.pro.lifetime</code>，NT$ 290／$8.99 USD）完全由 Apple 官方 StoreKit 2 處理交易與 JWS 憑證驗簽，本應用絕不經手任何信用卡或付款資料。</p>
+        <p><code>JogClip Pro 永久專業版</code>（<code>com.chris.jogclip.pro.lifetime</code>）完全由 Apple 官方 StoreKit 2 處理交易與 JWS 憑證驗簽，本應用絕不經手任何信用卡或付款資料。</p>
 
         <h2>6. 客服聯繫方式</h2>
         <p>若您主動寄信至 <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>，您提供的信箱與問題描述僅供回覆該次客服諮詢使用，絕不轉作行銷或提供予任何第三方。</p>

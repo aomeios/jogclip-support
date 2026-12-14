@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
   <title>JogClip - プライバシーポリシー（データ収集なし）</title>
   <meta name="description" content="JogClip プライバシーポリシー">
   <link rel="canonical" href="https://aomeios.github.io/jogclip-support/ja/privacy.html">
@@ -60,7 +60,7 @@
         <p>プライベートワークスペースの索引としおりデータは <strong>SQLCipher（AES-256 WAL）</strong> で暗号化され、鍵は iOS Keychain（<code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code>）および APFS ファイル保護で守られます。また <code>NSURLIsExcludedFromBackupKey = true</code> によりクラウド自動バックアップから除外されます。生体認証は iOS の <code>LocalAuthentication</code> が処理し、当アプリが生体情報そのものにアクセスすることはありません。</p>
 
         <h2>5. 買い切りアプリ内課金（StoreKit 2）</h2>
-        <p><code>JogClip Pro 買い切り永久版</code>（<code>com.chris.jogclip.pro.lifetime</code>、¥1,400 / $8.99 USD）の決済は Apple の StoreKit 2 によって直接処理され、当アプリがクレジットカード情報等を取得・保存することはありません。</p>
+        <p><code>JogClip Pro 買い切り永久版</code>（<code>com.chris.jogclip.pro.lifetime</code>）の決済は Apple の StoreKit 2 によって直接処理され、当アプリがクレジットカード情報等を取得・保存することはありません。</p>
 
         <h2>6. お問い合わせ窓口</h2>
         <p><a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a> 宛にお送りいただいたメール内容は、サポート回答のみに使用し、第三者へ提供・販売することはありません。</p>

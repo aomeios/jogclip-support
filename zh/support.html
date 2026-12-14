@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
   <title>JogClip - 官方客服支援與常見問題 FAQ</title>
   <meta name="description" content="免登入帳號即可直接來信聯繫我們，或於下方即時搜尋無損關鍵影格裁切、鏡像匯出、10-bit HDR 劇照、行車記錄器去定位與買斷恢復購買說明。">
   <link rel="canonical" href="https://aomeios.github.io/jogclip-support/zh/support.html">
@@ -77,9 +77,17 @@
           <input id="faq-search" type="search" class="faq-search" aria-label="Search FAQ" placeholder="輸入關鍵字即時篩選（例如：關鍵影格、無損、鏡像、HDR、行車記錄器、去定位、Face ID、恢復購買）...">
         </div>
         <div class="faq-list">
-          <details id="faq-dual" class="faq-item" open>
-            <summary>1. 「閃電無損直通模式」與「逐幀精準硬體模式」有什麼差別？</summary>
-            <div class="faq-body"><p><strong>閃電無損直通模式</strong>不重新編碼畫面像素，直接高速拷貝原始影音封包（約 0.5 秒完成、100% 零畫質損耗），切點會自動吸附至前後最近的有效關鍵影格（I-Frame）並在匯出面板預先顯示實際輸出區間。若您需要單格（1-Frame）毫秒級精準切點或勾選「匯出實體水平鏡像短片」，系統會自動切換至 <strong>VideoToolbox 硬體加速模式</strong>並保留寬色域。</p></div>
+          <details id="faq-file-import" class="faq-item" open>
+            <summary>如何開啟從「檔案」或「相簿」分享的行車記錄器影片？</summary>
+            <div class="faq-body"><p>從系統分享選單分享一支本機影片到 JogClip，開啟 App 並選擇「匯入分享的影片」。也可直接使用 App 的「檔案」和「相簿」入口。匯入失敗或取消後仍可續接之前的編輯。</p></div>
+          </details>
+          <details id="faq-delivery" class="faq-item">
+            <summary>在哪裡查看成品大小、重新存檔或分享？</summary>
+            <div class="faq-body"><p>開啟「成品」可查看影片、截圖和工作區副本的實際格式及大小，並預覽、儲存到相簿或檔案，或交給系統分享。取消儲存後可再試。工作區解鎖後會顯示私密成品。去定位收據查核容器內標籤，畫面上已燒錄的字卡仍在影片中。</p></div>
+          </details>
+          <details id="faq-dual" class="faq-item">
+            <summary>無損直通和逐格精準如何選擇？</summary>
+            <div class="faq-body"><p>通過驗證的關鍵影格能保留選取區間時，可直接複製原有壓縮串流。需要重編碼時，App 會顯示逐格精準預覽，確認後出片。多段保留區間會合成一個檔案，播放速度用於預覽。</p></div>
           </details>
           <details id="faq-mirror" class="faq-item">
             <summary>2. 可以把鏡像翻轉後的練舞影片真正匯出成檔案傳給別人嗎？</summary>
@@ -99,7 +107,7 @@
           </details>
           <details id="faq-restore" class="faq-item">
             <summary>6. 更換新 iPhone 或重裝 App 後，如何免費恢復 Pro 永久專業版？</summary>
-            <div class="faq-body"><p><code>JogClip Pro 永久專業版</code>（<code>com.chris.jogclip.pro.lifetime</code>，NT$ 290 一次買斷）無任何續訂月費。請登入購買時使用的同一個 Apple ID，點擊右上角<strong>「專業版」</strong>按鈕並按下<strong>「恢復購買」</strong>即可立即還原完整權限。</p></div>
+            <div class="faq-body"><p><code>JogClip Pro 永久專業版</code>（<code>com.chris.jogclip.pro.lifetime</code>）採一次買斷。App 的 Pro 頁面和 Apple 結帳畫面會顯示目前的本地價格。請登入購買時使用的同一個 Apple ID，點擊右上角<strong>「專業版」</strong>按鈕並按下<strong>「恢復購買」</strong>即可立即還原完整權限。</p></div>
           </details>
         </div>
       </section>

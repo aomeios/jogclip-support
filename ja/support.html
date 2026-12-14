@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
   <title>JogClip - カスタマーサポート＆よくある質問（FAQ）</title>
   <meta name="description" content="ログイン不要でメールサポートへ直接お問い合わせいただけます。無劣化カット、左右反転書き出し、10-bit HDR 静止画、GPS位置情報削除、購入復元についてのFAQも検索できます。">
   <link rel="canonical" href="https://aomeios.github.io/jogclip-support/ja/support.html">
@@ -77,9 +77,17 @@
           <input id="faq-search" type="search" class="faq-search" aria-label="Search FAQ" placeholder="キーワード検索（例：キーフレーム、無劣化、左右反転、HDR、HEIC、GPS、ドラレコ、Face ID、復元）...">
         </div>
         <div class="faq-list">
-          <details id="faq-dual" class="faq-item" open>
-            <summary>1. 「無劣化パススルー」と「1フレーム精密モード」の違いは何ですか？</summary>
-            <div class="faq-body"><p><strong>爆速・無劣化パススルー</strong>は映像・音声を再エンコードせずそのまま高速コピー（約0.5秒・画質劣化ゼロ）する方式で、前後の有効なキーフレーム（I-Frame）に吸着し、実際の出力区間を事前にプレビュー表示します。1フレーム単位の厳密なカット位置や「左右反転のまま書き出し」が必要な場合は、自動的に Apple <strong>VideoToolbox ハードウェアモード</strong>で高画質出力します。</p></div>
+          <details id="faq-shared-practice" class="faq-item" open>
+            <summary>動画を開き直して、反転した A–B 練習を再開するには？</summary>
+            <div class="faq-body"><p>練習を保存すると、最近の編集から A–B、速度、左右反転を再開できます。「写真」や「ファイル」の共有メニューから端末上の動画を一つ JogClip に送り、アプリで「共有動画を読み込む」を選べます。元の動画を取得できない場合は選び直してください。</p></div>
+          </details>
+          <details id="faq-delivery" class="faq-item">
+            <summary>書き出した動画をもう一度保存できますか？</summary>
+            <div class="faq-body"><p>書き出し履歴で動画や静止画、ワークスペースのコピーをプレビューできます。実際の形式と容量を確認し、「写真」「ファイル」への保存や共有を再試行できます。私用の結果を見るにはワークスペースを解除してください。</p></div>
+          </details>
+          <details id="faq-dual" class="faq-item">
+            <summary>無劣化と精密書き出しはどう使い分けますか？</summary>
+            <div class="faq-body"><p>確認済みのキーフレームで選択区間を保てるときは、圧縮ストリームをそのまま使います。再エンコードが必要な場合は精密な区間を表示し、確認後に処理します。複数の区間は一つの動画になります。再生速度はプレビューに適用されます。</p></div>
           </details>
           <details id="faq-mirror" class="faq-item">
             <summary>2. 左右反転したダンス練習動画を、反転したままファイルとして保存できますか？</summary>
@@ -99,7 +107,7 @@
           </details>
           <details id="faq-restore" class="faq-item">
             <summary>6. 機種変更や再インストール後に Pro 買い切り版を復元するには？</summary>
-            <div class="faq-body"><p><code>JogClip Pro 買い切り永久版</code>（<code>com.chris.jogclip.pro.lifetime</code>、¥1,400）は一度の購入で永久にご利用いただけます。購入時と同じ Apple ID でサインインした状態で、画面右上の<strong>「Pro」</strong>から<strong>「購入を復元する」</strong>をタップしてください。</p></div>
+            <div class="faq-body"><p><code>JogClip Pro 買い切り永久版</code>（<code>com.chris.jogclip.pro.lifetime</code>）は買い切りです。現在の価格はアプリの Pro 画面と App Store の決済画面でご確認いただけます。購入時と同じ Apple ID でサインインした状態で、画面右上の<strong>「Pro」</strong>から<strong>「購入を復元する」</strong>をタップしてください。</p></div>
           </details>
         </div>
       </section>

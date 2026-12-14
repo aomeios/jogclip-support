@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
   <title>JogClip - Customer Support & FAQ</title>
   <meta name="description" content="Direct email assistance with zero account login required, plus instant answers on lossless keyframe trimming, mirror export, 10-bit HDR stills, GPS scrubbing, and Pro Lifetime restore.">
   <link rel="canonical" href="https://aomeios.github.io/jogclip-support/support.html">
@@ -77,9 +77,17 @@
           <input id="faq-search" type="search" class="faq-search" aria-label="Search FAQ" placeholder="Search topics (e.g., keyframe, passthrough, mirror, HDR, HEIC, GPS, dashcam, Face ID, restore)...">
         </div>
         <div class="faq-list">
-          <details id="faq-dual" class="faq-item" open>
-            <summary>1. What is the difference between Instant Lossless Passthrough and Frame-Exact Hardware Cut?</summary>
-            <div class="faq-body"><p><strong>Instant Lossless Passthrough</strong> copies the original compressed video/audio packets directly without re-encoding (< 0.5s, 0% quality loss), snapping cut points to the nearest hardware Sync Sample (I-Frame) and previewing the exact snapped range beforehand. <strong>Frame-Exact Hardware Cut</strong> uses Apple VideoToolbox HEVC hardware acceleration when you require 1-frame millisecond cut precision or physical horizontal mirror export.</p></div>
+          <details id="faq-share-import" class="faq-item" open>
+            <summary>How do I open a video shared from Photos or Files?</summary>
+            <div class="faq-body"><p>Share one local video to JogClip, then open JogClip and tap Import Shared Video. You can also use Photos or Files from the app. A failed or cancelled import keeps your last edit.</p></div>
+          </details>
+          <details id="faq-delivery" class="faq-item">
+            <summary>Where can I preview or save a result again?</summary>
+            <div class="faq-body"><p>Open Deliveries for videos, still frames and workspace copies. Each row shows the actual format and size. Save to Photos or Files, preview, or share. A cancelled destination leaves the result available for retry. Unlock the workspace to see private results.</p></div>
+          </details>
+          <details id="faq-dual" class="faq-item">
+            <summary>How does JogClip choose the cut mode?</summary>
+            <div class="faq-body"><p>Passthrough keeps the compressed streams when verified keyframes preserve the selected cut. The export screen previews the actual range. When the cut needs re-encoding, JogClip shows a frame-exact preview for confirmation. Multiple retained segments produce one video. Playback speed controls the preview.</p></div>
           </details>
           <details id="faq-mirror" class="faq-item">
             <summary>2. Can JogClip export a physically mirrored video file for dance or sports practice?</summary>
@@ -99,7 +107,7 @@
           </details>
           <details id="faq-restore" class="faq-item">
             <summary>6. How do I restore JogClip Pro Lifetime on a new iPhone or iPad?</summary>
-            <div class="faq-body"><p>JogClip Pro Lifetime (<code>com.chris.jogclip.pro.lifetime</code>, $8.99 USD one-time purchase) has zero recurring subscription fees. Tap <strong>Pro</strong> in the top bar and tap <strong>Restore Purchases</strong> while signed into the same Apple ID.</p></div>
+            <div class="faq-body"><p>JogClip Pro Lifetime (<code>com.chris.jogclip.pro.lifetime</code>) is a one-time purchase. The Pro screen and Apple’s checkout show the current local price. Tap <strong>Pro</strong> in the top bar and tap <strong>Restore Purchases</strong> while signed into the same Apple ID.</p></div>
           </details>
         </div>
       </section>

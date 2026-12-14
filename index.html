@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
-  <title>JogClip - Tactile Jog Player, Mirror AB Loop & 0.5s Lossless Video Cutter</title>
-  <meta name="description" content="JogClip is a 100% offline iOS tactile jog-wheel video player, 0.1x-4.0x mirror A-B looper, 0.5s lossless multi-segment 4K HDR clipper, 10-bit HEIC frame grabber, verified GPS metadata scrubber, and Face ID encrypted workspace. $8.99 one-time buyout.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>JogClip - Tactile Jog Player, Mirror AB Loop & Lossless Video Cutter</title>
+  <meta name="description" content="JogClip is a 100% offline iOS tactile jog-wheel video player, 0.1x-4.0x mirror A-B looper, lossless multi-segment 4K HDR clipper, 10-bit HEIC frame grabber, verified GPS metadata scrubber, and Face ID encrypted workspace. Pro is a one-time purchase.">
   <link rel="canonical" href="https://aomeios.github.io/jogclip-support/">
   <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/jogclip-support/zh/">
   <link rel="alternate" hreflang="en" href="https://aomeios.github.io/jogclip-support/en/">
@@ -17,6 +17,11 @@
   <script src="./assets/site.js" defer></script>
 </head>
 <body>
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="aurora-blob aurora-blob-a"></span>
+    <span class="aurora-blob aurora-blob-b"></span>
+    <span class="aurora-blob aurora-blob-c"></span>
+  </div>
   <header class="navbar">
     <div class="nav-inner">
       <a href="./index.html" class="brand">
@@ -26,6 +31,7 @@
       </a>
       <nav class="nav-links">
         <a href="./index.html" class="active">Overview</a>
+        <a href="./index.html#playground">Live Demo</a>
         <a href="./index.html#engine">Dual-Engine</a>
         <a href="./index.html#compare">Why JogClip</a>
         <a href="./index.html#pricing">Pricing</a>
@@ -43,9 +49,11 @@
   <main>
     <section class="hero">
       <div class="container">
-        <img src="./assets/icon.png" alt="JogClip App Icon" class="hero-icon">
-        <div><span class="eyebrow">0.5s Lossless Passthrough - Mirror AB Loop & Export - 10-bit 4K HDR Stills - $8.99 Lifetime</span></div>
-        <h1>Scrub 15GB 4K60 Videos Frame-by-Frame.<br><span class="accent-text">Cut Multi-Segment Clips in 0.5 Seconds with Zero Re-Encoding.</span></h1>
+        <div class="hero-icon-wrap">
+          <img src="./assets/icon.png" alt="JogClip App Icon" class="hero-icon">
+        </div>
+        <div><span class="eyebrow">v1.0.6 · Built-in 1080p Dance &amp; Sports Demos · 16×16 Grid · Pro Crosshairs · One-Time Purchase</span></div>
+        <h1>Find the exact frame in your video.<br><span class="accent-text">Review the cut and preview your finished clip.</span></h1>
         <p class="hero-sub">Built for dancers, athletes, GoPro/DJI action creators, fancam collectors, and dashcam owners. Spin the haptic jog wheel to land on the exact millisecond, loop mirrored choreography at 0.1x pitch-preserved slow motion, export lossless highlights or mirrored practice videos, grab 10-bit 4K HDR stills, and strip hidden GPS tags with a verified clean receipt.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://apps.apple.com/app/id6844336133" target="_blank" rel="noopener noreferrer">
@@ -60,35 +68,104 @@
           </a>
         </div>
         <div class="trust-strip">
-          <div class="trust-pill"><strong>0.5s Lossless Multi-Cut</strong><span>Zero re-encoding via official Apple AVFoundation Passthrough with live I-Frame snap preview</span></div>
+          <div class="trust-pill"><strong>Lossless Multi-Cut</strong><span>Zero re-encoding via official Apple AVFoundation Passthrough with live I-Frame snap preview</span></div>
           <div class="trust-pill"><strong>Mirror 0.1x Loop & Export</strong><span>Not just mirror playback: physically export mirrored practice clips via hardware VideoToolbox</span></div>
           <div class="trust-pill"><strong>10-bit 4K HDR Stills</strong><span>Zero-tolerance .heic capture preserving Dolby Vision HLG and HDR10 PQ highlights</span></div>
-          <div class="trust-pill"><strong>$8.99 One-Time Buyout</strong><span>Generous free core with zero ads, zero watermark, zero cloud, and zero subscriptions</span></div>
+          <div class="trust-pill"><strong>Pro One-Time Purchase</strong><span>Generous free core with zero ads, zero watermark, zero cloud, and zero subscriptions</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground" class="section playground-section" data-reveal data-default-scene="sports">
+      <div class="container">
+        <div class="section-header">
+          <h2>Interactive Tactile Jog &amp; Motion Playground</h2>
+          <p>Spin the 360° dial, scrub the 24-slot timeline, toggle mirror, grid, six Pro crosshairs, and an [A]–[B] loop on real built-in 1080p demos—100% on this page, zero uploads.</p>
+        </div>
+        <div class="playground-shell">
+          <div class="demo-scene-tabs" role="tablist" aria-label="Demo scene">
+            <button type="button" class="demo-scene-tab" data-demo-scene="dance" role="tab">Dance Demo · 1080p 30fps</button>
+            <button type="button" class="demo-scene-tab active" data-demo-scene="sports" role="tab">Sports Demo · 1080p 60fps</button>
+          </div>
+          <div class="playground-stage-wrap">
+            <div>
+              <div class="jog-video-frame" data-mirror="false">
+                <div class="jog-hud">
+                  <span data-hud-time>F000 · 00:00.00</span>
+                  <span data-hud-speed>1.0x</span>
+                  <span data-hud-mirror>Mirror OFF</span>
+                  <span data-hud-mode>Sports 60fps</span>
+                </div>
+                <video data-jog-video muted loop playsinline preload="metadata" poster="./assets/demo-sports-poster.jpg" src="./assets/demo-sports.mp4"></video>
+                <div class="jog-grid-overlay is-on" aria-hidden="true"></div>
+                <div class="jog-crosshair-layer is-on" aria-hidden="true"></div>
+              </div>
+              <div class="jog-timeline-wrap">
+                <div class="jog-timeline-bar" aria-label="Timeline scrub">
+                  <div class="jog-timeline-ab" aria-hidden="true"></div>
+                  <div class="jog-timeline-slots" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="jog-timeline-playhead" style="left: 0%;"></div>
+                </div>
+              </div>
+              <div class="jog-controls-row">
+                <button type="button" class="jog-pill" data-toggle-mirror>🪞 Mirror</button>
+                <button type="button" class="jog-pill" data-toggle-slow>🐢 0.5x</button>
+                <button type="button" class="jog-pill active" data-toggle-grid># 16×16 Grid</button>
+                <button type="button" class="jog-pill active" data-toggle-crosshairs>🎯 6 Crosshairs</button>
+                <button type="button" class="jog-pill" data-toggle-lock>🔒 Lock All</button>
+                <button type="button" class="jog-pill" data-toggle-ab>🔁 [A]–[B] Loop</button>
+              </div>
+              <div class="jog-controls-row jog-step-row">
+                <button type="button" class="jog-pill" data-step-frame="-1">−1F</button>
+                <button type="button" class="jog-pill" data-toggle-play>Play / Pause</button>
+                <button type="button" class="jog-pill" data-step-frame="1">+1F</button>
+              </div>
+            </div>
+            <div class="jog-wheel-wrap">
+              <div class="jog-wheel" data-jog-wheel role="slider" aria-label="360 degree jog wheel">
+                <div class="jog-wheel-inner">
+                  <div class="jog-wheel-dot"></div>
+                  <span class="jog-wheel-readout">360° JOG</span>
+                  <span class="jog-wheel-delta">+1F</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section" style="padding-top: 24px;">
       <div class="container">
-        <div class="section-header">
-          <h2>An Obsidian-Gold Studio Deck Engineered for One-Hand Precision</h2>
-          <p>Under 120 MB RAM even on 1-hour 15GB 4K60 footage. Zero cache bloat, zero account login, zero cloud uploads.</p>
+        <div class="section-header" data-reveal>
+          <h2>Aurora Daylight Studio Deck for One-Hand Precision</h2>
+          <p>v1.0.6 adds built-in motion demos, a free 16×16 divisible grid, Fit/Fill immersive viewport, Deliveries delete &amp; Clear All, and native iPhone Duo &amp; iPad two-column layouts.</p>
         </div>
         <div class="showcase-grid">
-          <div class="device-card">
-            <img src="./assets/screen-player-en.jpg" width="660" height="1434" alt="Tactile Haptic Jog Wheel & AB Loop" loading="lazy">
-            <h3>Tactile Haptic Jog Wheel & AB Loop</h3>
-            <p>Coalesced zero-lag scrubbing, 1-frame fine gear, 400% zoom/pan, and 0.1x-4.0x pitch-preserved mirror loop.</p>
+          <div class="device-card" data-reveal>
+            <img src="./assets/screen-player-en.jpg" width="660" height="1434" alt="Tactile jog wheel with 24-slot timeline" loading="lazy">
+            <h3>Jog Wheel &amp; 24-Slot Timeline</h3>
+            <p>Coalesced scrubbing, ±1F steps, 85% large view, and 100% Fit/Fill immersive micro-jog.</p>
           </div>
-          <div class="device-card">
-            <img src="./assets/screen-export-en.jpg" width="660" height="1434" alt="Transparent Dual-Engine & GPS Receipt" loading="lazy">
-            <h3>Transparent Dual-Engine & GPS Receipt</h3>
-            <p>Preview snapped I-Frame ranges, export mirrored clips, and verify 0 remaining container GPS tags.</p>
+          <div class="device-card" data-reveal>
+            <img src="./assets/screen-mirror-en.jpg" width="660" height="1434" alt="Mirror flip and 16x16 grid" loading="lazy">
+            <h3>Mirror, Grid &amp; 6 Crosshairs</h3>
+            <p>Free 16×16 optical grid, up to six colorful joint crosshairs, and one-tap Lock All for analysis.</p>
           </div>
-          <div class="device-card">
-            <img src="./assets/screen-vault-en.jpg" width="660" height="1434" alt="Face ID Encrypted Private Workspace" loading="lazy">
-            <h3>Face ID Encrypted Private Workspace</h3>
-            <p>SQLCipher AES-256 index, cloud-backup exclusion, instant background blackout shield, and zero lockout.</p>
+          <div class="device-card" data-reveal>
+            <img src="./assets/screen-export-en.jpg" width="660" height="1434" alt="Dual-engine export and GPS receipt" loading="lazy">
+            <h3>Dual-Engine Export &amp; GPS Receipt</h3>
+            <p>Lossless passthrough or frame-exact cuts, Deliveries single delete &amp; Clear All, verified 0-GPS tags.</p>
+          </div>
+          <div class="device-card" data-reveal>
+            <img src="./assets/screen-vault-en.jpg" width="660" height="1434" alt="Face ID encrypted workspace" loading="lazy">
+            <h3>Face ID Vault &amp; Wide Layouts</h3>
+            <p>SQLCipher workspace, iPhone Duo cover/unfold deck, and iPad native two-column browsing.</p>
           </div>
         </div>
       </div>
@@ -109,7 +186,7 @@
           <div class="card">
             <div class="card-icon">⚡</div>
             <h3>Transparent Dual-Engine Trimming</h3>
-            <p>Choose Instant Lossless Passthrough (< 0.5s, keyframe-aligned) for zero quality loss, or Frame-Exact Hardware Cut via VideoToolbox for millisecond cuts.</p>
+            <p>Choose Lossless Passthrough for keyframe-aligned cuts or Frame-Exact Hardware Cut via VideoToolbox for precise cuts. Preview the output range before delivering the clip.</p>
           </div>
           <div class="card">
             <div class="card-icon">🪞</div>
@@ -140,7 +217,27 @@
         <div class="arch-box">
           <div class="section-header" style="margin-bottom: 18px;">
             <h2>100% Official Apple Silicon Media Pipeline (Zero FFmpeg)</h2>
-            <p>Every decode, mux, and encode runs directly on Apple hardware silicon frameworks with bounded < 120 MB streaming memory.</p>
+            <p>Video decoding, muxing and encoding use native Apple media frameworks.</p>
+          </div>
+          <div class="engine-viz-grid">
+            <div class="engine-viz-card" data-reveal>
+              <h4>Keyframe Magnetic Snap Visualizer</h4>
+              <div class="snap-demo-track" aria-hidden="true">
+                <span class="snap-iframe"></span><span class="snap-iframe"></span><span class="snap-iframe"></span>
+                <span class="snap-playhead"></span>
+              </div>
+              <p>⚡ Passthrough (~0.5s) snaps cleanly to I-Frames while 🎯 Frame-Exact + Mirror can cut any exact frame—including mirrored exports.</p>
+            </div>
+            <div class="engine-viz-card" data-gps-demo data-reveal>
+              <h4>Live GPS Scrub &amp; Verified Clean Receipt</h4>
+              <div class="gps-demo-box">
+                <span class="gps-scan-beam" aria-hidden="true"></span>
+                <div class="gps-tag-raw">ISO6709: +25.0330+121.5654</div>
+                <div>➔ Stripped from container metadata</div>
+                <span class="gps-receipt-badge">✅ 0 Remaining GPS Tags — Verified Clean Receipt</span>
+              </div>
+              <button type="button" class="gps-replay-btn" data-replay-gps>Replay scan</button>
+            </div>
           </div>
           <div class="engine-steps">
             <div class="engine-step">
@@ -177,11 +274,11 @@
           <table class="compare-table">
             <thead><tr><th>Capability</th><th class="col-jogclip">JogClip</th><th>Built-In Photos App</th><th>Cloud Subscription Editors</th><th>Mirror Dance Players</th></tr></thead>
             <tbody>
-              <tr><td>15GB 4K60 Long-Video Scrubbing</td><td class="col-jogclip">✅ Tactile Jog Wheel (< 120 MB RAM)</td><td>Tiny slider jumps 20-40s</td><td>20-100GB cache bloat & OOM</td><td>Basic slider only</td></tr>
-              <tr><td>Multi-Segment Trim & Excise Waste</td><td class="col-jogclip">✅ 0.5s Lossless Passthrough + Exact Mode</td><td>Single trim only, slow save</td><td>Full re-encode & quality loss</td><td>No video trimming</td></tr>
+              <tr><td>Frame-by-Frame Video Scrubbing</td><td class="col-jogclip">✅ Tactile Jog Wheel</td><td>Tiny slider jumps 20-40s</td><td>20-100GB cache bloat & OOM</td><td>Basic slider only</td></tr>
+              <tr><td>Multi-Segment Trim & Excise Waste</td><td class="col-jogclip">✅ Lossless Passthrough + Exact Mode</td><td>Single trim only, slow save</td><td>Full re-encode & quality loss</td><td>No video trimming</td></tr>
               <tr><td>Mirror 0.1x AB Loop + Mirrored Export</td><td class="col-jogclip">✅ Both live mirror & hardware MP4 export</td><td>No mirror or AB loop</td><td>Heavy project timeline setup</td><td>Playback only, cannot export</td></tr>
               <tr><td>4K HDR Still Capture & GPS Scrubbing</td><td class="col-jogclip">✅ 10-bit .heic HDR + Verified 0-GPS Receipt</td><td>8-bit screenshot + keeps GPS</td><td>8-bit SDR export / cloud upload</td><td>Not supported</td></tr>
-              <tr><td>3-Year Cost & Privacy</td><td class="col-jogclip">✅ Free Core or $8.99 Once (Data Not Collected)</td><td>Free (iCloud coupled)</td><td>$120-$360 subscriptions + tracking</td><td>Ad banners or subscriptions</td></tr>
+              <tr><td>3-Year Cost & Privacy</td><td class="col-jogclip">✅ Free Core or Pro One-Time Purchase (Data Not Collected)</td><td>Free (iCloud coupled)</td><td>$120-$360 subscriptions + tracking</td><td>Ad banners or subscriptions</td></tr>
             </tbody>
           </table>
         </div>
@@ -191,7 +288,7 @@
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-header">
-          <h2>Zero Subscriptions. Generous Free Forever, or $8.99 Once for Life.</h2>
+          <h2>Zero Subscriptions. Generous Free Forever, with a one-time Pro upgrade.</h2>
           <p>Zero-Ransom Soft-Limit Rule: Free users get zero ads and zero watermarks forever, and videos stored in your private workspace are never locked.</p>
         </div>
         <div class="grid-2">
@@ -201,23 +298,27 @@
             <div class="price-tag">$0</div>
             <div class="price-note">No account - No credit card - 100% offline</div>
             <ul class="check-list">
-              <li><span>Tactile haptic jog wheel, 1-frame step, and 400% zoom/pan viewport</span></li>
-              <li><span>Horizontal mirror playback & 0.1x-4.0x pitch-preserved slow motion</span></li>
-              <li><span>Single A-B loop & unlimited single-segment lossless / frame-exact cuts</span></li>
-              <li><span>SDR .jpg frame grab & up to 3 videos in Face ID Encrypted Workspace</span></li>
+              <li><span>Built-in <strong>1080p Dance &amp; Sports</strong> offline demo reels</span></li>
+              <li><span>Free <strong>16×16</strong> optical divisible reference grid</span></li>
+              <li><span>Tactile jog wheel, 1-frame step, <strong>85% / 100%</strong> Fit/Fill viewport</span></li>
+              <li><span>Mirror playback, 0.1x–4.0x slow motion, single A–B loop</span></li>
+              <li><span>Unlimited SDR <code>.jpg</code> stills &amp; <strong>2 lifetime trial</strong> 10-bit 4K HDR <code>.heic</code> grabs</span></li>
+              <li><span>Deliveries preview with single-item delete (workspace videos never held hostage)</span></li>
+              <li><span>Up to 3 videos in Face ID Encrypted Workspace · iPhone Duo &amp; iPad layouts</span></li>
             </ul>
           </div>
           <div class="card card-highlight">
             <span class="plan-pill">One-Time Purchase - Own Forever</span>
             <h3>JogClip Pro Lifetime</h3>
-            <div class="price-tag">$8.99 <small>once (USD / NT$ 290 / JPY 1,400)</small></div>
+            <div class="price-tag">One-time purchase <small>See the current local price in the app and in Apple’s checkout.</small></div>
             <div class="price-note">Single non-consumable unlock (com.chris.jogclip.pro.lifetime) - Zero recurring fees</div>
             <ul class="check-list">
-              <li><span>Multi-segment batch highlight export & Excise-Waste seamless merge</span></li>
-              <li><span>Hardware-accelerated physical horizontal mirrored video export</span></li>
-              <li><span>Zero-tolerance 10-bit 4K HDR still frame capture (.heic)</span></li>
-              <li><span>Container GPS & device tag scrubbing with Verified Clean Receipt</span></li>
-              <li><span>Unlimited Face ID encrypted workspace videos & named AB cue bookmarks</span></li>
+              <li><span>Up to <strong>6 custom joint crosshairs</strong> with 1-tap Lock All</span></li>
+              <li><span>Multi-segment batch highlight export &amp; Excise-Waste seamless merge</span></li>
+              <li><span>Hardware-accelerated mirrored MP4 export &amp; frame-exact cuts</span></li>
+              <li><span>Unlimited 10-bit 4K HDR <code>.heic</code> stills &amp; <strong>5-frame batch</strong> burst</span></li>
+              <li><span>Container GPS scrub with Verified Clean Receipt · Deliveries <strong>Clear All</strong></span></li>
+              <li><span>Unlimited Face ID workspace videos &amp; named A–B cue bookmarks</span></li>
             </ul>
             <div style="margin-top: 20px;">
               <a class="btn btn-primary" style="width: 100%;" href="https://apps.apple.com/app/id6844336133" target="_blank" rel="noopener noreferrer">
@@ -226,6 +327,18 @@
             </div>
           </div>
         </div>
+
+        <div class="section-header" style="margin-top: 32px;">
+          <h3 style="margin-bottom: 12px;">Pricing FAQ (HDR trial &amp; batch stills)</h3>
+        </div>
+        <details class="faq-item" open>
+          <summary>How many free 10-bit 4K HDR <code>.heic</code> stills do I get?</summary>
+          <div class="faq-body"><p>Every device keeps <strong>2 lifetime trial</strong> HDR still grabs on the Free tier. SDR single-frame <code>.jpg</code> captures stay unlimited. Pro removes the HDR cap entirely.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>What is the 5-frame batch still Pro unlock?</summary>
+          <div class="faq-body"><p>After Pro unlock, tap batch still capture to save up to <strong>5 consecutive frames</strong> in one action (great for dance combos or swing sequences) while preserving 10-bit HDR when the source is HDR.</p></div>
+        </details>
 
         <div class="sovereignty-banner" id="privacy">
           🛡️ <strong>100% Offline Privacy &amp; Honest Disclosure</strong>: JogClip collects zero data (App Store <code>Data Not Collected</code>). Container GPS scrubbing removes embedded file metadata tags only; pixels burned directly into video frames (such as dashcam OSD timestamps) are not altered without re-encoding. Contact: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>.
@@ -244,7 +357,7 @@
         </div>
         <button type="button" class="modal-close" data-close-android-modal aria-label="Close">×</button>
       </div>
-      <p class="modal-lead">Powered by the same verified Kotlin Multiplatform EDL, keyframe-snap, and SQLCipher engine paired with Jetpack Media3 hardware acceleration, JogClip for Android is scheduled for Phase 3 (v1.5).</p>
+      <p class="modal-lead">Powered by the same verified Kotlin Multiplatform EDL, keyframe-snap, and SQLCipher engine paired with Jetpack Media3 hardware acceleration—with physical SM-A305 burn-in validation complete. JogClip for Android targets Phase 3 (v1.5).</p>
       <div class="modal-steps">
         <div class="modal-step">
           <div class="modal-step-tag">No Account Needed - Direct Email</div>
