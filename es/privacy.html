@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es-419" data-page="privacy" data-page-lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>JogClip - Política de privacidad (No se recopilan datos)</title>
+  <meta name="description" content="Política de privacidad de JogClip">
+  <link rel="canonical" href="https://aomeios.github.io/jogclip-support/es/privacy.html">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/jogclip-support/zh/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/jogclip-support/en/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/jogclip-support/ja/privacy.html">
+  <link rel="alternate" hreflang="ko" href="https://aomeios.github.io/jogclip-support/ko/privacy.html">
+  <link rel="alternate" hreflang="es-419" href="https://aomeios.github.io/jogclip-support/es/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/jogclip-support/privacy.html">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="../assets/icon.png" alt="JogClip Icon">
+        <span>JogClip</span>
+        <span class="brand-badge">100% en el dispositivo</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">Resumen</a>
+        <a href="./index.html#engine">Doble motor</a>
+        <a href="./index.html#compare">Por qué JogClip</a>
+        <a href="./index.html#pricing">Precios</a>
+        <a href="./support.html">Soporte y FAQ</a>
+        <a href="./privacy.html" class="active">Privacidad</a>
+        <a href="./terms.html">Términos</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="Language Switcher">
+        <a href="../zh/privacy.html" class="lang-btn" data-set-lang="zh">Chino tradicional</a>
+        <a href="../en/privacy.html" class="lang-btn" data-set-lang="en">English</a>
+        <a href="../ja/privacy.html" class="lang-btn" data-set-lang="ja">Japonés</a>
+        <a href="../ko/privacy.html" class="lang-btn" data-set-lang="ko">Coreano</a>
+        <a href="./privacy.html" class="lang-btn active" data-set-lang="es">Español</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <div class="page-header">
+        <h1>Política de privacidad de JogClip</h1>
+        <p>Última actualización: 2026-12-08 - Aplica a JogClip (iOS, Bundle ID <code>com.chris.jogclip</code>) - Contacto: <code>aomeios.support@gmail.com</code></p>
+      </div>
+      <article class="prose">
+        <h2>1. Resumen: No se recopilan datos / Data Not Collected</h2>
+        <p>JogClip es una <strong>utilidad de medios 100% offline en el dispositivo</strong>. Recopilamos <strong>cero datos personales</strong>, no exigimos cuentas, no subimos vídeos a servidores y no integramos SDK de anuncios o analítica. La etiqueta de App Store es <strong>Data Not Collected</strong>.</p>
+
+        <h2>2. Procesamiento 100% en el dispositivo</h2>
+        <p>Reproducción, escaneo de fotogramas clave, caché de miniaturas (24), mux passthrough sin pérdida, codificación VideoToolbox y captura HEIF de 10 bits usan frameworks de Apple (<code>AVFoundation</code>, <code>VideoToolbox</code>, <code>CoreImage</code>, <code>ImageIO</code>) solo en archivos que eliges con <code>PhotosPicker</code> o <code>UIDocumentPicker</code>.</p>
+
+        <h2>3. Limpieza de metadatos GPS y aviso OSD de dashcam</h2>
+        <p>Al activar limpieza de ubicación, JogClip quita metadatos del contenedor (p. ej., <code>ISO6709</code> y series de cámara) y relee el archivo terminado para verificar cero etiquetas de ubicación antes del recibo verde. <strong>Importante:</strong> esto elimina etiquetas del contenedor; texto OSD quemado en fotogramas de vídeo (dashcam) no se altera.</p>
+
+        <h2>4. Bóveda privada cifrada Face ID + SQLCipher</h2>
+        <p>Vídeos y marcadores A-B en el espacio privado usan <strong>SQLCipher (AES-256 WAL)</strong> con claves en Keychain (<code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code>) y protección APFS, con <code>NSURLIsExcludedFromBackupKey = true</code> para excluir copias de seguridad en la nube. La biometría la maneja <code>LocalAuthentication</code>; JogClip no accede a plantillas biométricas.</p>
+
+        <h2>5. Compra única en la app (StoreKit 2)</h2>
+        <p><code>JogClip Pro de por vida</code> (<code>com.chris.jogclip.pro.lifetime</code>) se procesa con StoreKit 2 de Apple. JogClip no recibe ni guarda datos de tarjeta.</p>
+
+        <h2>6. Contacto de soporte</h2>
+        <p>Si escribes a <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>, usamos tu mensaje solo para responder y no lo vendemos ni compartimos con terceros.</p>
+      </article>
+    </div>
+  </main>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 JogClip utilidad de vídeo (com.chris.jogclip). Soporte: aomeios.support@gmail.com</div>
+      <div class="footer-links">
+        <a href="./index.html">Resumen</a>
+        <a href="./support.html">Soporte y FAQ</a>
+        <a href="./privacy.html">Privacidad</a>
+        <a href="./terms.html">Términos</a>
+        <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>
+        <a href="https://github.com/aomeios/jogclip-support/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

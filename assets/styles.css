@@ -200,6 +200,8 @@ code {
 
 .lang-switcher {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -1384,6 +1386,16 @@ body.modal-open {
   .snap-playhead,
   .gps-scan-beam {
     animation: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .lang-switcher {
+    border-radius: 16px;
+  }
+  .lang-btn {
+    padding: 5px 10px;
+    font-size: 0.78rem;
   }
 }
 

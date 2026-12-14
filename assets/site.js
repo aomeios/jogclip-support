@@ -1,5 +1,5 @@
 (function () {
-  var SUPPORTED = ["zh", "en", "ja"];
+  var SUPPORTED = ["zh", "en", "ja", "ko", "es"];
   var SUPPORT_EMAIL = "aomeios.support@gmail.com";
 
   function parseQueryLang() {
@@ -8,6 +8,8 @@
       var q = (params.get("lang") || "").toLowerCase();
       if (q.indexOf("zh") === 0) return "zh";
       if (q.indexOf("ja") === 0) return "ja";
+      if (q.indexOf("ko") === 0) return "ko";
+      if (q.indexOf("es") === 0) return "es";
       if (q.indexOf("en") === 0) return "en";
     } catch (_) {}
     return null;
@@ -23,6 +25,8 @@
     var nav = (navigator.language || "en").toLowerCase();
     if (nav.indexOf("zh") === 0) return "zh";
     if (nav.indexOf("ja") === 0) return "ja";
+    if (nav.indexOf("ko") === 0) return "ko";
+    if (nav.indexOf("es") === 0) return "es";
     return "en";
   }
 
@@ -37,7 +41,7 @@
     if (explicitLang) {
       try { localStorage.setItem("jogclip_site_lang", explicitLang); } catch (_) {}
     }
-    if (target === "zh" || target === "ja" || explicitLang === "en") {
+    if (target === "zh" || target === "ja" || target === "ko" || target === "es" || explicitLang === "en") {
       window.location.replace("./" + target + "/" + pageName + ".html" + (window.location.hash || ""));
       return;
     }
@@ -74,6 +78,32 @@
         "",
         "---",
         "[プライバシー確認] 個人情報やプライベート動画本体は添付していません。"
+      ].join("\n");
+    } else if (lang === "ko") {
+      subject = "[JogClip 지원] 문의 제목";
+      body = [
+        "다음 내용으로 지원을 요청드립니다:",
+        "",
+        "• iOS 버전 및 기기 모델(예: iOS 18.4 / iPhone 16 Pro):",
+        "• JogClip 버전(예: 1.0.1):",
+        "• 영상 형식·해상도(예: 4K60 HDR / 블랙박스 MP4):",
+        "• 사용 모드 및 재현 단계:",
+        "",
+        "---",
+        "[개인정보 확인] 마스킹되지 않은 개인정보나 원본 영상은 첨부하지 않았습니다."
+      ].join("\n");
+    } else if (lang === "es") {
+      subject = "[JogClip Soporte] Resumen del problema o comentario";
+      body = [
+        "Hola, necesito ayuda con lo siguiente:",
+        "",
+        "• Versión de iOS y modelo del dispositivo (p. ej., iOS 18.4 / iPhone 16 Pro):",
+        "• Versión de JogClip (p. ej., 1.0.1):",
+        "• Formato y resolución del video (p. ej., 4K60 HDR / MP4 de dashcam):",
+        "• Modo de uso y pasos para reproducir:",
+        "",
+        "---",
+        "[Privacidad] No adjunto datos personales sin censurar ni el video privado original."
       ].join("\n");
     } else {
       subject = "[JogClip Support] Issue or Feedback Summary";
@@ -238,6 +268,8 @@
     function hudMirrorLabel(on) {
       if (pageLang === "zh") return on ? "鏡像開" : "鏡像關";
       if (pageLang === "ja") return on ? "ミラーON" : "ミラーOFF";
+      if (pageLang === "ko") return on ? "좌우반전 ON" : "좌우반전 OFF";
+      if (pageLang === "es") return on ? "Espejo ON" : "Espejo OFF";
       return on ? "Mirror ON" : "Mirror OFF";
     }
 
@@ -245,15 +277,21 @@
       if (state.ab) {
         if (pageLang === "zh") return "A–B 循環";
         if (pageLang === "ja") return "A–Bループ";
+        if (pageLang === "ko") return "A–B 구간반복";
+        if (pageLang === "es") return "Bucle A–B";
         return "A–B Loop";
       }
       if (state.scene === "dance") {
         if (pageLang === "zh") return "舞蹈 30fps";
         if (pageLang === "ja") return "ダンス 30fps";
+        if (pageLang === "ko") return "댄스 30fps";
+        if (pageLang === "es") return "Baile 30fps";
         return "Dance 30fps";
       }
       if (pageLang === "zh") return "運動 60fps";
       if (pageLang === "ja") return "スポーツ 60fps";
+      if (pageLang === "ko") return "스포츠 60fps";
+      if (pageLang === "es") return "Deporte 60fps";
       return "Sports 60fps";
     }
 

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es-419" data-page="index" data-page-lang="es" data-asset-prefix="../assets">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <title>JogClip - Reproductor jog táctil, bucle A-B en espejo y cortador sin pérdida</title>
+  <meta name="description" content="JogClip es un reproductor 100% offline con rueda jog táctil cuadro por cuadro, bucle A-B en modo espejo a 0.1x sin cambiar el tono, corte multi-segmento sin recodificar, captura 4K HDR de 10 bits .heic, limpieza de GPS con recibo verificado y bóveda Face ID con SQLCipher. Pro es compra única.">
+  <link rel="canonical" href="https://aomeios.github.io/jogclip-support/es/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/jogclip-support/zh/">
+  <link rel="alternate" hreflang="en" href="https://aomeios.github.io/jogclip-support/en/">
+  <link rel="alternate" hreflang="ja" href="https://aomeios.github.io/jogclip-support/ja/">
+  <link rel="alternate" hreflang="ko" href="https://aomeios.github.io/jogclip-support/ko/">
+  <link rel="alternate" hreflang="es-419" href="https://aomeios.github.io/jogclip-support/es/">
+  <link rel="alternate" hreflang="x-default" href="https://aomeios.github.io/jogclip-support/">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true">
+    <span class="aurora-blob aurora-blob-a"></span>
+    <span class="aurora-blob aurora-blob-b"></span>
+    <span class="aurora-blob aurora-blob-c"></span>
+  </div>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="./index.html" class="brand">
+        <img src="../assets/icon.png" alt="JogClip Icon">
+        <span>JogClip</span>
+        <span class="brand-badge">100% en el dispositivo</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html" class="active">Resumen</a>
+        <a href="./index.html#playground">Demo en vivo</a>
+        <a href="./index.html#engine">Doble motor</a>
+        <a href="./index.html#compare">Por qué JogClip</a>
+        <a href="./index.html#pricing">Precios</a>
+        <a href="./support.html">Soporte y FAQ</a>
+        <a href="./privacy.html">Privacidad</a>
+        <a href="./terms.html">Términos</a>
+      </nav>
+      <div class="lang-switcher" role="navigation" aria-label="Language Switcher">
+        <a href="../zh/index.html" class="lang-btn" data-set-lang="zh">Chino tradicional</a>
+        <a href="../en/index.html" class="lang-btn" data-set-lang="en">English</a>
+        <a href="../ja/index.html" class="lang-btn" data-set-lang="ja">Japonés</a>
+        <a href="../ko/index.html" class="lang-btn" data-set-lang="ko">Coreano</a>
+        <a href="./index.html" class="lang-btn active" data-set-lang="es">Español</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-icon-wrap">
+          <img src="../assets/icon.png" alt="JogClip App Icon" class="hero-icon">
+        </div>
+        <div><span class="eyebrow">v1.0.6 · Demos 1080p baile y deportes · Cuadrícula 16×16 · Pro crucetas · Compra única</span></div>
+        <h1>Encuentra el fotograma exacto.<br><span class="accent-text">Revisa el corte y el clip final con precisión.</span></h1>
+        <p class="hero-sub">Para bailarines, atletas, creadores GoPro/DJI, fancams y dashcam. Gira la rueda jog táctil cuadro por cuadro, repite con bucle A-B en modo espejo a 0.1x sin cambiar el tono, exporta vídeo en espejo MP4, cortes sin pérdida sin recodificar en ~0.5 s, captura 4K HDR de 10 bits <code>.heic</code> y elimina GPS incrustado con recibo verificado de 0 etiquetas.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6844336133" target="_blank" rel="noopener noreferrer">
+            <span>Descargar en App Store (iOS)</span>
+          </a>
+          <a class="btn btn-play" href="#android-early-access" data-open-android-modal>
+            <span>Google Play (Android)</span>
+            <span class="btn-badge">v1.5 planificado</span>
+          </a>
+          <a class="btn btn-outline" href="./support.html">
+            <span>Soporte y FAQ -></span>
+          </a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-pill"><strong>Corte multi-segmento sin pérdida</strong><span>Passthrough AVFoundation sin recodificar; vista previa de snap a fotograma clave</span></div>
+          <div class="trust-pill"><strong>Espejo 0.1x y exportar MP4</strong><span>No solo reproducción: exportar vídeo en espejo con VideoToolbox</span></div>
+          <div class="trust-pill"><strong>Captura 4K HDR 10 bits</strong><span><code>.heic</code> sin quemar luces; HLG y PQ preservados</span></div>
+          <div class="trust-pill"><strong>Compra única sin suscripciones</strong><span>Gratis sin anuncios; vídeos guardados nunca bloqueados</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground" class="section playground-section" data-reveal data-default-scene="sports">
+      <div class="container">
+        <div class="section-header">
+          <h2>Playground táctil jog y movimiento</h2>
+          <p>Gira el dial 360°, arrastra la línea de 24 ranuras, espejo, cuadrícula 16×16, seis crucetas y bucle [A]–[B] en demos 1080p integrados, sin subir archivos.</p>
+        </div>
+        <div class="playground-shell">
+          <div class="demo-scene-tabs" role="tablist" aria-label="Escena demo">
+            <button type="button" class="demo-scene-tab" data-demo-scene="dance" role="tab">Demo de Baile · 1080p 30fps</button>
+            <button type="button" class="demo-scene-tab active" data-demo-scene="sports" role="tab">Demo Deportivo · 1080p 60fps</button>
+          </div>
+          <div class="playground-stage-wrap">
+            <div>
+              <div class="jog-video-frame" data-mirror="false">
+                <div class="jog-hud">
+                  <span data-hud-time>F000 · 00:00.00</span>
+                  <span data-hud-speed>1.0x</span>
+                  <span data-hud-mirror>Espejo OFF</span>
+                  <span data-hud-mode>Deporte 60fps</span>
+                </div>
+                <video data-jog-video muted loop playsinline preload="metadata" poster="../assets/demo-sports-poster.jpg" src="../assets/demo-sports.mp4"></video>
+                <div class="jog-grid-overlay is-on" aria-hidden="true"></div>
+                <div class="jog-crosshair-layer is-on" aria-hidden="true"></div>
+              </div>
+              <div class="jog-timeline-wrap">
+                <div class="jog-timeline-bar" aria-label="Línea de tiempo">
+                  <div class="jog-timeline-ab" aria-hidden="true"></div>
+                  <div class="jog-timeline-slots" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="jog-timeline-playhead" style="left: 0%;"></div>
+                </div>
+              </div>
+              <div class="jog-controls-row">
+                <button type="button" class="jog-pill" data-toggle-mirror>🪞 Espejo</button>
+                <button type="button" class="jog-pill" data-toggle-slow>🐢 0.5x</button>
+                <button type="button" class="jog-pill active" data-toggle-grid># Cuadrícula 16×16</button>
+                <button type="button" class="jog-pill active" data-toggle-crosshairs>🎯 6 crucetas</button>
+                <button type="button" class="jog-pill" data-toggle-lock>🔒 Bloquear todo</button>
+                <button type="button" class="jog-pill" data-toggle-ab>🔁 Bucle [A]–[B]</button>
+              </div>
+              <div class="jog-controls-row jog-step-row">
+                <button type="button" class="jog-pill" data-step-frame="-1">−1F</button>
+                <button type="button" class="jog-pill" data-toggle-play>Reproducir / Pausa</button>
+                <button type="button" class="jog-pill" data-step-frame="1">+1F</button>
+              </div>
+            </div>
+            <div class="jog-wheel-wrap">
+              <div class="jog-wheel" data-jog-wheel role="slider" aria-label="Rueda jog 360 grados">
+                <div class="jog-wheel-inner">
+                  <div class="jog-wheel-dot"></div>
+                  <span class="jog-wheel-readout">360° JOG</span>
+                  <span class="jog-wheel-delta">+1F</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <h2>Deck Aurora Daylight para precisión con una mano</h2>
+          <p>v1.0.6: demos integrados, cuadrícula 16×16 gratis, vista Fit/Fill 85%/100%, borrar entregas y Limpiar todo, iPhone Duo e iPad en dos columnas.</p>
+        </div>
+        <div class="showcase-grid">
+          <div class="device-card" data-reveal>
+            <img src="../assets/screen-player-es.jpg" width="660" height="1434" alt="Rueda jog y línea de 24 ranuras" loading="lazy">
+            <h3>Rueda jog y línea 24 ranuras</h3>
+            <p>Scrub coalescido, pasos ±1F, 85% grande y 100% Fit/Fill micro-jog.</p>
+          </div>
+          <div class="device-card" data-reveal>
+            <img src="../assets/screen-mirror-es.jpg" width="660" height="1434" alt="Espejo y cuadrícula 16x16" loading="lazy">
+            <h3>Espejo, cuadrícula y crucetas</h3>
+            <p>Cuadrícula óptica 16×16 gratis, hasta seis crucetas de articulación, Bloquear todo.</p>
+          </div>
+          <div class="device-card" data-reveal>
+            <img src="../assets/screen-export-es.jpg" width="660" height="1434" alt="Exportación dual y recibo GPS" loading="lazy">
+            <h3>Exportación dual y recibo GPS</h3>
+            <p>Passthrough sin pérdida o cortes exactos; borrar elemento y Limpiar todo; 0 etiquetas GPS verificadas.</p>
+          </div>
+          <div class="device-card" data-reveal>
+            <img src="../assets/screen-vault-es.jpg" width="660" height="1434" alt="Bóveda Face ID" loading="lazy">
+            <h3>Bóveda Face ID y layouts anchos</h3>
+            <p>Espacio privado cifrado con Face ID y SQLCipher sin bloqueo de tus vídeos; Duo e iPad dos columnas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Seis puntos de dolor en apps de vídeo móvil</h2>
+          <p>Barras cortas saltan segundos en 4K, editores en la nube llenan decenas de GB y las capturas aplastan HDR a SDR de 8 bits.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">🎛️</div>
+            <h3>Rueda jog táctil y paso de 1 fotograma</h3>
+            <p>De shuttle rápido a clic háptico de 1 fotograma con amortiguación por velocidad angular.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Doble motor de corte transparente</h3>
+            <p>Passthrough sin pérdida o corte exacto por hardware VideoToolbox; vista previa antes de exportar.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🪞</div>
+            <h3>Reproducción en espejo + exportar MP4</h3>
+            <p>Voltea tutoriales o swings, bucle A-B a 0.1x–4.0x sin tono chipmunk, exporta vídeo en espejo MP4 real.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📸</div>
+            <h3>Captura 4K HDR 10 bits del fotograma original</h3>
+            <p>Guarda el fotograma visible en HEIF <code>.heic</code> de 10 bits con rango HLG y PQ.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Recibo GPS limpio verificado</h3>
+            <p>Relee metadatos del contenedor para confirmar 0 etiquetas ISO6709; aviso honesto sobre OSD de dashcam en píxeles.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔐</div>
+            <h3>Bóveda Face ID sin rescate</h3>
+            <p>SQLCipher WAL y Keychain; vídeos siempre reproducibles y exportables sin pérdida aun en plan Gratis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="engine" class="section">
+      <div class="container">
+        <div class="arch-box">
+          <div class="section-header" style="margin-bottom: 18px;">
+            <h2>100% pipeline Apple Silicon (sin FFmpeg)</h2>
+            <p>Decodificación, mux y codificación con frameworks nativos de Apple.</p>
+          </div>
+          <div class="engine-viz-grid">
+            <div class="engine-viz-card" data-reveal>
+              <h4>Visualizador de snap a fotograma clave</h4>
+              <div class="snap-demo-track" aria-hidden="true">
+                <span class="snap-iframe"></span><span class="snap-iframe"></span><span class="snap-iframe"></span>
+                <span class="snap-playhead"></span>
+              </div>
+              <p>⚡ Passthrough (~0.5 s) alinea a I-frames; 🎯 Modo exacto + espejo corta cualquier fotograma.</p>
+            </div>
+            <div class="engine-viz-card" data-gps-demo data-reveal>
+              <h4>Limpieza GPS y recibo verificado</h4>
+              <div class="gps-demo-box">
+                <span class="gps-scan-beam" aria-hidden="true"></span>
+                <div class="gps-tag-raw">ISO6709: +19.4326-099.1332</div>
+                <div>➔ Eliminado del contenedor</div>
+                <span class="gps-receipt-badge">✅ 0 etiquetas GPS restantes — Recibo verificado</span>
+              </div>
+              <button type="button" class="gps-replay-btn" data-replay-gps>Repetir escaneo</button>
+            </div>
+          </div>
+          <div class="engine-steps">
+            <div class="engine-step">
+              <div class="step-num">Etapa 1 - Escaneo de cabeceras</div>
+              <h4>Índice I-Frame sin decodificar</h4>
+              <p>AVAssetReaderTrackOutput(nil) y buffer LRU de 24 miniaturas.</p>
+            </div>
+            <div class="engine-step">
+              <div class="step-num">Etapa 2 - EDL entero en microsegundos</div>
+              <h4>Destacar o excisar segmentos</h4>
+              <p>Varios highlights o quitar secciones intermedias en un solo paso.</p>
+            </div>
+            <div class="engine-step">
+              <div class="step-num">Etapa 3 - Exportadores duales</div>
+              <h4>Passthrough y VideoToolbox</h4>
+              <p>Mux sin recodificar o espejo HEVC 10 bits seguro en vertical.</p>
+            </div>
+            <div class="engine-step">
+              <div class="step-num">Etapa 4 - Auditoría post-exportación</div>
+              <h4>Verificación de privacidad fail-closed</h4>
+              <p>Inspecciona etiquetas antes del recibo verde; borra salida si falla.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Por qué creadores y conductores eligen JogClip</h2>
+        </div>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead><tr><th>Capacidad</th><th class="col-jogclip">JogClip</th><th>App Fotos</th><th>Editores con suscripción</th><th>Reproductores espejo</th></tr></thead>
+            <tbody>
+              <tr><td>Scrub fotograma a fotograma</td><td class="col-jogclip">✅ Rueda jog táctil</td><td>Slider salta 20-40 s</td><td>Caché enorme y cierres</td><td>Solo slider básico</td></tr>
+              <tr><td>Recorte multi-segmento</td><td class="col-jogclip">✅ Passthrough + modo exacto</td><td>Un solo trim lento</td><td>Recodifica y pierde calidad</td><td>Sin recorte</td></tr>
+              <tr><td>Bucle espejo 0.1x + exportar</td><td class="col-jogclip">✅ Espejo en vivo y MP4</td><td>Sin espejo ni A-B</td><td>Proyecto pesado</td><td>Solo reproducción</td></tr>
+              <tr><td>4K HDR y limpieza GPS</td><td class="col-jogclip">✅ .heic 10 bits + recibo 0 GPS</td><td>Captura 8 bits + GPS</td><td>SDR 8 bits / nube</td><td>No soportado</td></tr>
+              <tr><td>Costo 3 años y privacidad</td><td class="col-jogclip">✅ Gratis o compra única Pro</td><td>Gratis (iCloud)</td><td>Suscripciones + rastreo</td><td>Anuncios o pago mensual</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Cero suscripciones. Gratis generoso para siempre o Pro de una sola vez.</h2>
+          <p>Regla sin rescate: cero anuncios y marcas de agua; los vídeos en tu espacio privado nunca se bloquean.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="plan-pill">Gratis para siempre - Sin anuncios</span>
+            <h3>JogClip Gratis</h3>
+            <div class="price-tag">$0</div>
+            <div class="price-note">Sin cuenta - Sin tarjeta - 100% offline</div>
+            <ul class="check-list">
+              <li><span>Demos offline <strong>1080p baile y deportes</strong></span></li>
+              <li><span>Cuadrícula <strong>16×16</strong> óptica gratis</span></li>
+              <li><span>Rueda jog táctil, paso 1F, vista <strong>85% / 100%</strong> Fit/Fill</span></li>
+              <li><span>Espejo, cámara lenta 0.1x–4.0x, bucle A–B único</span></li>
+              <li><span><code>.jpg</code> SDR ilimitados y <strong>2 pruebas</strong> HDR 10 bits <code>.heic</code></span></li>
+              <li><span>Entregas con borrado individual (sin bloqueo de bóveda)</span></li>
+              <li><span>Hasta 3 vídeos en bóveda Face ID · layouts Duo e iPad</span></li>
+            </ul>
+          </div>
+          <div class="card card-highlight">
+            <span class="plan-pill">Compra única - Tuyo para siempre</span>
+            <h3>JogClip Pro de por vida</h3>
+            <div class="price-tag">Compra única <small>consulta el precio local actual en la app y en App Store</small></div>
+            <div class="price-note">Desbloqueo no consumible (com.chris.jogclip.pro.lifetime) - Sin cargos recurrentes</div>
+            <ul class="check-list">
+              <li><span>Hasta <strong>6 crucetas</strong> personalizadas con Bloquear todo</span></li>
+              <li><span>Exportación por lotes sin pérdida y fusión excisar desperdicio</span></li>
+              <li><span>Exportar MP4 en espejo por hardware y cortes exactos</span></li>
+              <li><span><code>.heic</code> HDR 10 bits ilimitados y ráfaga de <strong>5 fotogramas</strong></span></li>
+              <li><span>Limpieza GPS con recibo verificado · Entregas <strong>Limpiar todo</strong></span></li>
+              <li><span>Bóveda Face ID ilimitada y marcadores A–B con nombre</span></li>
+            </ul>
+            <div style="margin-top: 20px;">
+              <a class="btn btn-primary" style="width: 100%;" href="https://apps.apple.com/app/id6844336133" target="_blank" rel="noopener noreferrer">
+                <span>Descargar en App Store (iOS)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 32px;">
+          <h3 style="margin-bottom: 12px;">FAQ de precios (prueba HDR y ráfaga)</h3>
+        </div>
+        <details class="faq-item" open>
+          <summary>¿Cuántas capturas HDR <code>.heic</code> gratis hay?</summary>
+          <div class="faq-body"><p><strong>2 pruebas de por vida</strong> por dispositivo en Gratis. <code>.jpg</code> SDR ilimitados. Pro quita el tope HDR.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>¿Qué es la ráfaga de 5 fotogramas en Pro?</summary>
+          <div class="faq-body"><p>Guarda hasta <strong>5 fotogramas seguidos</strong> en una acción (baile o swing) preservando 10 bits si la fuente es HDR.</p></div>
+        </details>
+
+        <div class="sovereignty-banner" id="privacy">
+          🛡️ <strong>Privacidad offline y divulgación honesta</strong>: JogClip no recopila datos (App Store <code>Data Not Collected</code>). La limpieza GPS quita metadatos del contenedor; el OSD de dashcam en píxeles no se altera. Contacto: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>.
+          <a href="./privacy.html">Privacidad</a> · <a href="./support.html" id="faq">Soporte y FAQ</a> · <a href="./terms.html">Términos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="android-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="android-modal-heading" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <span class="brand-badge">Android KMP - v1.5</span>
+          <h3 id="android-modal-heading" class="modal-title">JogClip para Android (núcleo KMP)</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-android-modal aria-label="Close">×</button>
+      </div>
+      <p class="modal-lead">Mismo motor Kotlin Multiplatform EDL, snap a fotograma clave y SQLCipher con Jetpack Media3; validado en SM-A305. Android apunta a fase 3 (v1.5).</p>
+      <div class="modal-steps">
+        <div class="modal-step">
+          <div class="modal-step-tag">Sin cuenta - Email directo</div>
+          <h4>Aviso de lanzamiento Android</h4>
+          <p>Escribe al centro de soporte para enterarte cuando abramos pruebas.</p>
+          <a class="btn btn-primary" href="./support.html">Abrir soporte -></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer" id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 JogClip utilidad de vídeo (com.chris.jogclip). Soporte: aomeios.support@gmail.com</div>
+      <div class="footer-links">
+        <a href="./index.html">Resumen</a>
+        <a href="./support.html">Soporte y FAQ</a>
+        <a href="./privacy.html">Privacidad</a>
+        <a href="./terms.html">Términos</a>
+        <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>
+        <a href="https://github.com/aomeios/jogclip-support/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
