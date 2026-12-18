@@ -48,14 +48,14 @@
     <div class="container">
       <div class="page-header">
         <h1>JogClip Privacy Policy</h1>
-        <p>Last Updated: 2026-12-08 - Applies to JogClip (iOS, Bundle ID <code>com.chris.jogclip</code>) - Contact: <code>aomeios.support@gmail.com</code></p>
+        <p>Last Updated: 2026-12-18 - Applies to JogClip (iOS, Bundle ID <code>com.chris.jogclip</code>) - Contact: <code>aomeios.support@gmail.com</code></p>
       </div>
       <article class="prose">
         <h2>1. Summary: Data Not Collected</h2>
         <p>JogClip is engineered as a <strong>100% offline, on-device media utility</strong>. We collect <strong>zero personal data</strong>, require <strong>zero user accounts</strong>, upload <strong>zero videos or photos</strong> to any server, and embed <strong>zero third-party advertising or analytics SDKs</strong>. Our Apple App Store Privacy Nutrition Label is officially verified as <strong>Data Not Collected</strong>.</p>
 
         <h2>2. 100% On-Device Silicon Media Processing</h2>
-        <p>All video playback, keyframe header scanning, bounded 24-thumbnail LRU caching, lossless passthrough muxing, VideoToolbox hardware encoding, and 10-bit HEIF still capture execute strictly on your iPhone or iPad using official Apple frameworks (<code>AVFoundation</code>, <code>VideoToolbox</code>, <code>CoreImage</code>, <code>ImageIO</code>). JogClip only accesses local video files that you explicitly pick via Apple's system <code>PhotosPicker</code> or <code>UIDocumentPicker</code>.</p>
+        <p>All video playback, keyframe header scanning, bounded 24-thumbnail LRU caching, lossless passthrough muxing, VideoToolbox hardware encoding, 10-bit HEIF still capture, and v1.0.9 bidirectional 9:16 object motion tracking with spotlight framing and mosaic/blur redaction execute strictly on your iPhone or iPad using official Apple frameworks (<code>AVFoundation</code>, <code>VideoToolbox</code>, <code>CoreImage</code>, <code>ImageIO</code>, <code>Vision</code>). Bidirectional object motion tracking, spotlight framing, and mosaic/blur redaction run 100% locally on Apple Silicon with zero cloud uploads or external AI servers (<strong>Data Not Collected</strong>). JogClip only accesses local video files that you explicitly pick via Apple's system <code>PhotosPicker</code> or <code>UIDocumentPicker</code>.</p>
 
         <h2>3. Container GPS Metadata Scrubbing & Honest OSD Disclosure</h2>
         <p>When you enable location scrubbing during export, JogClip removes embedded container metadata (such as QuickTime/MP4 <code>ISO6709</code> GPS coordinates and camera serial tags) and re-reads the finished file on-device to verify zero residual location tags remain before displaying a green receipt. <strong>Important Disclosure:</strong> This removes embedded file container tags only; visual text pixels burned directly into video frames (such as dashcam OSD overlays) are not altered.</p>

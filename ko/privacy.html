@@ -48,14 +48,14 @@
     <div class="container">
       <div class="page-header">
         <h1>JogClip 개인정보 처리방침</h1>
-        <p>최종 업데이트: 2026-12-08 · 대상 앱: JogClip(iOS, Bundle ID <code>com.chris.jogclip</code>) · 문의: <code>aomeios.support@gmail.com</code></p>
+        <p>최종 업데이트: 2026-12-18 · 대상 앱: JogClip(iOS, Bundle ID <code>com.chris.jogclip</code>) · 문의: <code>aomeios.support@gmail.com</code></p>
       </div>
       <article class="prose">
         <h2>1. 요약: 수집하는 데이터 없음 / Data Not Collected</h2>
         <p>JogClip은 <strong>100% 기기 내 오프라인으로 동작하는 영상 유틸</strong>입니다. <strong>계정 불필요, 개인 데이터 수집 없음, 외부 서버로 영상 전송 없음, 광고·추적 SDK 없음</strong>으로 설계되었으며 App Store 개인정보 라벨은 <strong>「데이터 수집 없음(Data Not Collected)」</strong>입니다.</p>
 
         <h2>2. 온디바이스 칩 미디어 처리</h2>
-        <p>프레임 단위 재생, 키프레임 스캔, 최대 24개 썸네일 캐시, 무손실 패스스루 출력, VideoToolbox 하드웨어 반전 출력, 10-bit HEIF 정지화면 캡처는 모두 사용자가 시스템 피커(사진/파일)로 명시적으로 선택한 기기 내 파일에만 적용됩니다.</p>
+        <p>프레임 단위 재생, 키프레임 헤더 스캔, 최대 24개 썸네일 캐시, 무손실 패스스루 출력, VideoToolbox 하드웨어 인코딩, 10-bit HEIF 정지화면 캡처, 그리고 v1.0.9 양방향 9:16 객체 모션 추적·스포트라이트 프레이밍·모자이크/블러 가림은 모두 iPhone/iPad 기기에서 Apple 공식 프레임워크(<code>AVFoundation</code>, <code>VideoToolbox</code>, <code>CoreImage</code>, <code>ImageIO</code>, <code>Vision</code>)로 실행됩니다. 양방향 객체 모션 추적, 스포트라이트 프레이밍, 모자이크/블러 가림은 Apple Silicon에서 100% 로컬로 실행되며 클라우드 업로드나 외부 AI 서버 전송은 없습니다(<strong>Data Not Collected</strong>). 앱은 시스템 <code>PhotosPicker</code> 또는 파일 선택기로 명시적으로 선택한 로컬 파일에만 접근합니다.</p>
 
         <h2>3. 컨테이너 GPS 삭제 및 블랙박스 OSD 정직 고지</h2>
         <p>내보내기 시 위치정보 삭제를 켜면 컨테이너 <code>ISO6709</code> GPS 좌표와 기기 태그를 제거한 뒤 기기에서 출력 파일을 재검증해 0건일 때 영수증을 표시합니다. <strong>제한 사항:</strong> 이 기능은 파일 내부 메타데이터만 삭제하며, 블랙박스 등 화면 픽셀에 직접 박힌 OSD 자막은 변경하지 않습니다.</p>

@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
-  <title>JogClip - 高精度コマ送り・左右反転ABリピート＆無劣化動画カッター</title>
-  <meta name="description" content="JogClip は完全オフライン動作の iOS 向け触覚ジョグコマ送りプレイヤー × 0.1倍速ミラー区間リピート＆反転動画書き出し × 再エンコードなし無劣化マルチカット × 10-bit 4K HDR 静止画切り出し × GPS位置情報削除証明レシート × Face ID 暗号化ワークスペースです。Pro は買い切りです。">
+  <title>JogClip v1.0.9 - 端末内Vision双方向9:16 AI被写体追尾・スポット＆モザイク動画エディター</title>
+  <meta name="description" content="JogClip v1.0.9 は完全オフラインの iOS 動画ツールです。端末内 Vision による双方向9:16 AI 被写体追尾、動的スポットライト＆移動モザイク、触覚360°ジョグ、0.1x–4.0x ミラーABリピート、0.5秒無劣化マルチカット、10-bit 4K HDR 静止画、検証済み0-GPSレシート、Face ID 暗号化ワークスペースを搭載。Pro は買い切りで、現在の価格はアプリと App Store 決済画面でご確認ください。">
   <link rel="canonical" href="https://aomeios.github.io/jogclip-support/ja/">
   <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/jogclip-support/zh/">
   <link rel="alternate" hreflang="en" href="https://aomeios.github.io/jogclip-support/en/">
@@ -56,9 +56,9 @@
         <div class="hero-icon-wrap">
           <img src="../assets/icon.png" alt="JogClip App Icon" class="hero-icon">
         </div>
-        <div><span class="eyebrow">v1.0.6 ・ 内蔵1080pダンス／スポーツデモ ・ 16×16極細グリッド ・ Pro十字線 ・ 買い切り</span></div>
+        <div><span class="eyebrow">v1.0.9 ・ 端末内AI双方向9:16被写体追尾 ・ スポット＆モザイク ・ 16×16極細グリッド ・ 買い切り</span></div>
         <h1>コマ送りで動きを確かめる。<br><span class="accent-text">左右反転と A–B リピートで繰り返し練習。</span></h1>
-        <p class="hero-sub">ダンス反転練習、ゴルフ・フォーム解析、GoPro/DJI アクションカメラ、推し活ステージ動画の静止画切り出し、ドラレコ映像の位置情報削除に最適。触覚フィードバック付きジョグダイヤルで狙った瞬間に止め、音程そのまま0.1倍速ミラーABリピートや左右反転動画のまま書き出し、白飛びしない10-bit 4K HDR静止画保存まで端末内チップで完結します。</p>
+        <p class="hero-sub">ダンス反転練習、ゴルフ・フォーム解析、GoPro/DJI アクションカメラ、推し活ステージ動画の静止画切り出し、ドラレコ映像の位置情報削除に最適。触覚フィードバック付きジョグダイヤルで狙った瞬間に止め、音程そのまま0.1倍速ミラーABリピートや左右反転動画のまま書き出し、白飛びしない10-bit 4K HDR静止画保存まで端末内チップで完結します。 v1.0.9 の新機能：9:16 ROI を描くと、端末内 Vision が被写体を A–B 間双方向に追尾し、楕円形のステージスポットライト、移動モザイク／ぼかし、手動 📌 アンカーピン、ROI＋フルフレームの二重書き出しに対応します。触覚360°ジョグ、0.5秒無劣化カット、検証済み0-GPSレシートも従来通りです。</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://apps.apple.com/app/id6844336133" target="_blank" rel="noopener noreferrer">
             <span>App Store で入手 (iOS)</span>
@@ -103,6 +103,14 @@
                 <video data-jog-video muted loop playsinline preload="metadata" poster="../assets/demo-dance-poster.jpg" src="../assets/demo-dance.mp4"></video>
                 <div class="jog-grid-overlay is-on" aria-hidden="true"></div>
                 <div class="jog-crosshair-layer" aria-hidden="true"></div>
+                <div class="jog-roi-layer is-on" data-roi-mode="crop" aria-hidden="true">
+                  <div class="jog-roi-backdrop"></div>
+                  <div class="jog-roi-box">
+                    <span class="jog-roi-badge" data-roi-badge>📌 9:16 AI 追尾</span>
+                    <span class="jog-roi-corner tl"></span><span class="jog-roi-corner tr"></span>
+                    <span class="jog-roi-corner bl"></span><span class="jog-roi-corner br"></span>
+                  </div>
+                </div>
               </div>
               <div class="jog-timeline-wrap">
                 <div class="jog-timeline-bar" aria-label="タイムライン">
@@ -123,6 +131,8 @@
                 <button type="button" class="jog-pill" data-toggle-crosshairs>🎯 十字線6組</button>
                 <button type="button" class="jog-pill" data-toggle-lock>🔒 一括ロック</button>
                 <button type="button" class="jog-pill" data-toggle-ab>🔁 [A]–[B]ループ</button>
+                <button type="button" class="jog-pill active" data-toggle-roi>▣ 9:16 自動追尾</button>
+                <button type="button" class="jog-pill" data-cycle-roi-mode>✨ 効果：追尾／スポット／モザイク</button>
               </div>
               <div class="jog-controls-row jog-step-row">
                 <button type="button" class="jog-pill" data-step-frame="-1">−1F</button>
@@ -148,18 +158,28 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <h2>オーロラ・デイライト編集デッキで片手精密操作</h2>
-          <p>v1.0.6 で内蔵実演デモ、無料16×16極細グリッド、85%／100% Fit/Fill没入表示、書き出し履歴の個別削除・一括消去、iPhone Duo＆iPad 2カラム最適化を追加。</p>
+          <p>v1.0.9 では端末内 Vision 双方向9:16被写体追尾、手動 📌 アンカーピン、ROI＋フルフレーム二重保存を追加。無料16×16極細グリッド、85%／100% Fit/Fill表示、内蔵オープンソースライセンスシート、履歴の個別削除・一括消去、iPhone Duo＆iPad 2カラムも揃います。</p>
         </div>
         <div class="showcase-grid">
           <div class="device-card" data-reveal>
+            <span class="badge-new">NEW · v1.0.9</span><br><img src="../assets/screen-roi-ja.jpg" width="660" height="1434" alt="9:16 AI被写体追尾、スポットライトとモザイク" loading="lazy">
+            <h3>9:16 AI追尾・スポット＆モザイク</h3>
+            <p>双方向A–B Vision追尾、手動 📌 ピン、スポットライト枠、移動モザイク消し、ROI＋フルフレーム二重保存。</p>
+          </div>
+          <div class="device-card" data-reveal>
             <img src="../assets/screen-player-ja.jpg" width="660" height="1434" alt="ジョグダイヤルと24スロットタイムライン" loading="lazy">
             <h3>ジョグ＆24スロットタイムライン</h3>
-            <p>コアレッシングシーク、±1Fステップ、85%大画面と100%全画面マイクロジョグ。</p>
+            <p>コアレッシングシーク、±1Fステップ、85%大画面と100%全画面マイクロジョグ、最大6組の十字線。</p>
+          </div>
+          <div class="device-card" data-reveal>
+            <img src="../assets/screen-hdr-ja.jpg" width="660" height="1434" alt="0.5秒無劣化マルチカットと10-bit 4K HDR静止画" loading="lazy">
+            <h3>0.5秒無劣化カット＆10-bit 4K HDR</h3>
+            <p>0.5秒無劣化マルチカットと、HLG／PQのハイライトを保つ10-bit 4K HDR .heic 静止画切り出し。</p>
           </div>
           <div class="device-card" data-reveal>
             <img src="../assets/screen-mirror-ja.jpg" width="660" height="1434" alt="左右反転と16x16グリッド" loading="lazy">
             <h3>反転・グリッド・十字線</h3>
-            <p>無料16×16極細グリッド、最大6組カスタム十字線、1タップ一括ロック。</p>
+            <p>0.5xミラーABリピート、無料16×16極細グリッド、最大6組のカスタム十字線と1タップ一括ロック。</p>
           </div>
           <div class="device-card" data-reveal>
             <img src="../assets/screen-export-ja.jpg" width="660" height="1434" alt="デュアルエンジンとGPSレシート" loading="lazy">
@@ -168,8 +188,8 @@
           </div>
           <div class="device-card" data-reveal>
             <img src="../assets/screen-vault-ja.jpg" width="660" height="1434" alt="Face IDワークスペース" loading="lazy">
-            <h3>Face ID領域＆ワイドレイアウト</h3>
-            <p>SQLCipherワークスペース、iPhone Duo折りたたみ／展開、iPad横2カラム。</p>
+            <h3>Face IDワークスペース＆幅広レイアウト</h3>
+            <p>SQLCipher暗号化ワークスペース、買い切りでロックなし、iPhone Duo と iPad 2カラム表示。</p>
           </div>
         </div>
       </div>
@@ -221,7 +241,7 @@
         <div class="arch-box">
           <div class="section-header" style="margin-bottom: 18px;">
             <h2>100% Apple純正シリコン直結パイプライン（FFmpeg不使用）</h2>
-            <p>デコード・無劣化結合・再エンコードに iOS 標準のメディア処理を使います。</p>
+            <p>デコード、パススルー封入、エンコードは Apple 純正シリコンフレームワーク（AVFoundation、VideoToolbox、CoreImage、ImageIO、Vision）で実行し、100%端末内の双方向A–B被写体追尾と O(log N) ハードウェアROI合成、FFmpeg不使用を実現。15GB の4K60タイムラインでもメモリ使用量は120MB未満です。</p>
           </div>
           <div class="engine-viz-grid">
             <div class="engine-viz-card" data-reveal>
@@ -278,6 +298,7 @@
           <table class="compare-table">
             <thead><tr><th>機能比較</th><th class="col-jogclip">JogClip</th><th>標準「写真」アプリ</th><th>サブスク型クラウド編集アプリ</th><th>一般的な反転ダンスプレイヤー</th></tr></thead>
             <tbody>
+              <tr><td>端末内9:16 AI被写体追尾・スポット＆移動モザイク</td><td class="col-jogclip">✅ 双方向A–B Vision追尾＋手動 📌 ピン＆ROI+フルフレーム二重保存</td><td>非対応</td><td>クラウド送信／月額課金</td><td>非対応</td></tr>
               <tr><td>動画のコマ送り</td><td class="col-jogclip">✅ 触覚ジョグダイヤル</td><td>短いバーで数十秒飛ぶ</td><td>キャッシュ数十GB肥大化・落ちやすい</td><td>通常スライダーのみ</td></tr>
               <tr><td>複数区間カット＆不要区間の除去結合</td><td class="col-jogclip">✅ 無劣化パススルー＋1F精密モード</td><td>単一トリミングのみ・保存が遅い</td><td>毎回フル再エンコードで画質劣化</td><td>カット書き出し不可</td></tr>
               <tr><td>左右反転0.1xリピート＋反転動画書き出し</td><td class="col-jogclip">✅ 反転スロー再生も反転MP4書き出しも対応</td><td>反転・ABリピートなし</td><td>重い編集プロジェクト作成が必要</td><td>再生のみ（反転動画の保存不可）</td></tr>
@@ -309,7 +330,7 @@
               <li><span>無制限SDR <code>.jpg</code> ＆ <strong>2枚</strong>体験の10-bit 4K HDR <code>.heic</code></span></li>
               <li><span>書き出し履歴の個別削除（ワークスペース動画はロックされません）</span></li>
               <li><span>Face IDワークスペース3本 · iPhone Duo＆iPadレイアウト</span></li>
-            </ul>
+            <li><span>無料の単一ROIプレビュー、双方向A–B被写体追尾、手動 📌 アンカーピン、無制限の単一SDR ROI切り出し静止画</span></li></ul>
           </div>
           <div class="card card-highlight">
             <span class="plan-pill">一度の購入で永久アンロック ・ 買い切り</span>
@@ -323,7 +344,7 @@
               <li><span>無制限10-bit 4K HDR <code>.heic</code> ＆ <strong>5コマ</strong>バースト</span></li>
               <li><span>コンテナGPS削除と検証レシート · 履歴 <strong>一括消去</strong></span></li>
               <li><span>無制限Face IDワークスペース ＆ 名前付きABブックマーク</span></li>
-            </ul>
+            <li><span>追尾ROI動画書き出し（9:16自動追尾、動的スポットライト、移動モザイク／ぼかし）、10-bit 4K HDR ROI静止画、1タップ二重保存（ROI＋フルフレーム）</span></li></ul>
             <div style="margin-top: 20px;">
               <a class="btn btn-primary" style="width: 100%;" href="https://apps.apple.com/app/id6844336133" target="_blank" rel="noopener noreferrer">
                 <span>App Store で入手 (iOS)</span>
@@ -344,6 +365,10 @@
           <div class="faq-body"><p>Pro 購入後、1 回の操作で最大 <strong>5 コマ</strong>を連続保存（ダンスの振付やスイング解析向け）。HDR ソースでは 10-bit 色域の保持を優先します。</p></div>
         </details>
 
+                <details class="faq-item">
+          <summary>v1.0.9 AI被写体追尾は無料版とProでどう違うのですか？</summary>
+          <div class="faq-body"><p>無料版でも任意のROIを描き、双方向A–B追尾と手動 📌 アンカーピン、無制限の単一SDR切り出し静止画を利用できます。Pro ではハードウェア加速の追尾ROI動画書き出し、スポット／モザイク静止画効果、10-bit 4K HDR ROI静止画、最大5枚の追尾連写、1タップROI＋フルフレーム二重保存が解放されます。</p></div>
+        </details>
         <div class="sovereignty-banner" id="privacy">
           🛡️ <strong>完全オフライン＆誠実な仕様開示</strong>：JogClip は個人データを一切収集しません（App Store <code>Data Not Collected</code>）。位置情報削除はファイル内部のメタデータ（GPS/EXIF）のみを消去します。ドラレコ等の映像ピクセル自体に焼き込まれた文字は変更されません。サポート窓口：<a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>。
           <a href="./privacy.html">プライバシー</a> · <a href="./support.html" id="faq">サポート・FAQ</a> · <a href="./terms.html">利用規約</a>
@@ -361,7 +386,7 @@
         </div>
         <button type="button" class="modal-close" data-close-android-modal aria-label="Close">×</button>
       </div>
-      <p class="modal-lead">検証済み Kotlin Multiplatform EDL、キーフレームスナップ、SQLCipher を Jetpack Media3 と統合——実機 SM-A305 焼き込み検証完了。Android 版は Phase 3（v1.5）を目標としています。</p>
+      <p class="modal-lead">v1.0.9 の Kotlin Multiplatform 共通コア、検証済みEDL・キーフレームスナップ・SQLCipher エンジンに Jetpack Media3 ハードウェア加速と双方向ROI追尾を組み合わせ、実機 Samsung SM-A3051 で5トラック録画焼き込み検証を完了しています。Android 版は Phase 3（v1.5）を目標とします。</p>
       <div class="modal-steps">
         <div class="modal-step">
           <div class="modal-step-tag">登録不要 ・ メール通知</div>

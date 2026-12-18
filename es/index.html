@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
-  <title>JogClip - Reproductor jog táctil, bucle A-B en espejo y cortador sin pérdida</title>
-  <meta name="description" content="JogClip es un reproductor 100% offline con rueda jog táctil cuadro por cuadro, bucle A-B en modo espejo a 0.1x sin cambiar el tono, corte multi-segmento sin recodificar, captura 4K HDR de 10 bits .heic, limpieza de GPS con recibo verificado y bóveda Face ID con SQLCipher. Pro es compra única.">
+  <title>JogClip v1.0.9 - Seguimiento IA 9:16 en el dispositivo, foco y mosaico</title>
+  <meta name="description" content="JogClip v1.0.9 es una utilidad de vídeo 100% sin conexión: seguimiento IA 9:16 bidireccional con Vision en el dispositivo, foco dinámico y mosaico móvil, rueda jog táctil de 360°, bucle A-B en espejo de 0.1x–4.0x, cortes sin pérdida en 0.5 s, fotos HDR 4K de 10 bits, recibo verificado de 0 GPS y bóveda Face ID. Pro es una compra única; consulta el precio local en la app y en el pago de Apple.">
   <link rel="canonical" href="https://aomeios.github.io/jogclip-support/es/">
   <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/jogclip-support/zh/">
   <link rel="alternate" hreflang="en" href="https://aomeios.github.io/jogclip-support/en/">
@@ -56,9 +56,9 @@
         <div class="hero-icon-wrap">
           <img src="../assets/icon.png" alt="JogClip App Icon" class="hero-icon">
         </div>
-        <div><span class="eyebrow">v1.0.6 · Demos 1080p baile y deportes · Cuadrícula 16×16 · Pro crucetas · Compra única</span></div>
+        <div><span class="eyebrow">v1.0.9 · Seguimiento IA 9:16 en el dispositivo · Foco y mosaico · Cuadrícula 16×16 · Compra única</span></div>
         <h1>Encuentra el fotograma exacto.<br><span class="accent-text">Revisa el corte y el clip final con precisión.</span></h1>
-        <p class="hero-sub">Para bailarines, atletas, creadores GoPro/DJI, fancams y dashcam. Gira la rueda jog táctil cuadro por cuadro, repite con bucle A-B en modo espejo a 0.1x sin cambiar el tono, exporta vídeo en espejo MP4, cortes sin pérdida sin recodificar en ~0.5 s, captura 4K HDR de 10 bits <code>.heic</code> y elimina GPS incrustado con recibo verificado de 0 etiquetas.</p>
+        <p class="hero-sub">Para bailarines, atletas, creadores GoPro/DJI, fancams y dashcam. Gira la rueda jog táctil cuadro por cuadro, repite con bucle A-B en modo espejo a 0.1x sin cambiar el tono, exporta vídeo en espejo MP4, cortes sin pérdida sin recodificar en ~0.5 s, captura 4K HDR de 10 bits <code>.heic</code> y elimina GPS incrustado con recibo verificado de 0 etiquetas. Novedad en v1.0.9: dibuja una región 9:16 y Vision sigue a la persona en ambas direcciones, con foco elíptico de escenario, mosaico móvil o desenfoque, anclas 📌 manuales y exportación doble ROI + fotograma completo. También conserva la rueda jog táctil de 360°, los cortes sin pérdida en 0.5 s y el recibo verificado de 0 GPS.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://apps.apple.com/app/id6844336133" target="_blank" rel="noopener noreferrer">
             <span>Descargar en App Store (iOS)</span>
@@ -103,6 +103,14 @@
                 <video data-jog-video muted loop playsinline preload="metadata" poster="../assets/demo-sports-poster.jpg" src="../assets/demo-sports.mp4"></video>
                 <div class="jog-grid-overlay is-on" aria-hidden="true"></div>
                 <div class="jog-crosshair-layer is-on" aria-hidden="true"></div>
+                <div class="jog-roi-layer is-on" data-roi-mode="crop" aria-hidden="true">
+                  <div class="jog-roi-backdrop"></div>
+                  <div class="jog-roi-box">
+                    <span class="jog-roi-badge" data-roi-badge>📌 9:16 AUTO</span>
+                    <span class="jog-roi-corner tl"></span><span class="jog-roi-corner tr"></span>
+                    <span class="jog-roi-corner bl"></span><span class="jog-roi-corner br"></span>
+                  </div>
+                </div>
               </div>
               <div class="jog-timeline-wrap">
                 <div class="jog-timeline-bar" aria-label="Línea de tiempo">
@@ -123,6 +131,8 @@
                 <button type="button" class="jog-pill active" data-toggle-crosshairs>🎯 6 crucetas</button>
                 <button type="button" class="jog-pill" data-toggle-lock>🔒 Bloquear todo</button>
                 <button type="button" class="jog-pill" data-toggle-ab>🔁 Bucle [A]–[B]</button>
+                <button type="button" class="jog-pill active" data-toggle-roi>▣ Autoencuadre 9:16</button>
+                <button type="button" class="jog-pill" data-cycle-roi-mode>✨ Modo: Recorte / Foco / Mosaico</button>
               </div>
               <div class="jog-controls-row jog-step-row">
                 <button type="button" class="jog-pill" data-step-frame="-1">−1F</button>
@@ -148,28 +158,38 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <h2>Deck Aurora Daylight para precisión con una mano</h2>
-          <p>v1.0.6: demos integrados, cuadrícula 16×16 gratis, vista Fit/Fill 85%/100%, borrar entregas y Limpiar todo, iPhone Duo e iPad en dos columnas.</p>
+          <p>v1.0.9 añade seguimiento de objeto 9:16 bidireccional con Vision en el dispositivo, anclas 📌 manuales y guardado doble ROI + fotograma completo, junto con la cuadrícula gratuita 16×16, la vista Fit/Fill al 85%/100%, la hoja integrada de licencias de código abierto, borrar entregas y Limpiar todo, y los diseños nativos iPhone Duo e iPad en dos columnas.</p>
         </div>
         <div class="showcase-grid">
           <div class="device-card" data-reveal>
+            <span class="badge-new">NEW · v1.0.9</span><br><img src="../assets/screen-roi-es.jpg" width="660" height="1434" alt="Seguimiento IA 9:16, foco y mosaico" loading="lazy">
+            <h3>Seguimiento IA 9:16, foco y mosaico</h3>
+            <p>Seguimiento Vision bidireccional A–B, anclas 📌 manuales, encuadre con foco, mosaico móvil y guardado doble ROI + fotograma completo.</p>
+          </div>
+          <div class="device-card" data-reveal>
             <img src="../assets/screen-player-es.jpg" width="660" height="1434" alt="Rueda jog y línea de 24 ranuras" loading="lazy">
             <h3>Rueda jog y línea 24 ranuras</h3>
-            <p>Scrub coalescido, pasos ±1F, 85% grande y 100% Fit/Fill micro-jog.</p>
+            <p>Scrub coalescido, pasos ±1F, vista grande al 85% y micro-jog inmersivo Fit/Fill al 100%, con 6 crucetas de articulación.</p>
+          </div>
+          <div class="device-card" data-reveal>
+            <img src="../assets/screen-hdr-es.jpg" width="660" height="1434" alt="Corte sin pérdida y fotos HDR 4K de 10 bits" loading="lazy">
+            <h3>Corte sin pérdida en 0.5 s y HDR 4K 10 bits</h3>
+            <p>Corte múltiple sin pérdida en 0.5 s y fotos .heic HDR 4K de 10 bits con fidelidad HLG/PQ.</p>
           </div>
           <div class="device-card" data-reveal>
             <img src="../assets/screen-mirror-es.jpg" width="660" height="1434" alt="Espejo y cuadrícula 16x16" loading="lazy">
             <h3>Espejo, cuadrícula y crucetas</h3>
-            <p>Cuadrícula óptica 16×16 gratis, hasta seis crucetas de articulación, Bloquear todo.</p>
+            <p>Bucle A–B en espejo a 0.5x, cuadrícula óptica 16×16 gratuita, hasta seis crucetas de articulación y Bloquear todo en un toque.</p>
           </div>
           <div class="device-card" data-reveal>
             <img src="../assets/screen-export-es.jpg" width="660" height="1434" alt="Exportación dual y recibo GPS" loading="lazy">
             <h3>Exportación dual y recibo GPS</h3>
-            <p>Passthrough sin pérdida o cortes exactos; borrar elemento y Limpiar todo; 0 etiquetas GPS verificadas.</p>
+            <p>Passthrough sin pérdida o cortes exactos; borrar elemento y Limpiar todo en Entregas; 0 etiquetas GPS verificadas.</p>
           </div>
           <div class="device-card" data-reveal>
             <img src="../assets/screen-vault-es.jpg" width="660" height="1434" alt="Bóveda Face ID" loading="lazy">
-            <h3>Bóveda Face ID y layouts anchos</h3>
-            <p>Espacio privado cifrado con Face ID y SQLCipher sin bloqueo de tus vídeos; Duo e iPad dos columnas.</p>
+            <h3>Bóveda Face ID y diseños anchos</h3>
+            <p>Espacio privado cifrado con Face ID y SQLCipher sin bloqueo, compra única, iPhone Duo desplegable e iPad en dos columnas.</p>
           </div>
         </div>
       </div>
@@ -221,7 +241,7 @@
         <div class="arch-box">
           <div class="section-header" style="margin-bottom: 18px;">
             <h2>100% pipeline Apple Silicon (sin FFmpeg)</h2>
-            <p>Decodificación, mux y codificación con frameworks nativos de Apple.</p>
+            <p>La decodificación, la multiplexación passthrough y la codificación usan frameworks oficiales de Apple Silicon — AVFoundation, VideoToolbox, CoreImage, ImageIO y Vision — para un seguimiento de objeto A–B bidireccional 100% en el dispositivo y una composición ROI por hardware O(log N), sin FFmpeg y con menos de 120 MB de memoria incluso en líneas de tiempo 4K60 de 15 GB.</p>
           </div>
           <div class="engine-viz-grid">
             <div class="engine-viz-card" data-reveal>
@@ -278,6 +298,7 @@
           <table class="compare-table">
             <thead><tr><th>Capacidad</th><th class="col-jogclip">JogClip</th><th>App Fotos</th><th>Editores con suscripción</th><th>Reproductores espejo</th></tr></thead>
             <tbody>
+              <tr><td>Seguimiento IA 9:16 en el dispositivo, foco y mosaico móvil</td><td class="col-jogclip">✅ Seguimiento Vision bidireccional A–B + anclas 📌 manuales y guardado doble ROI+fotograma completo</td><td>No compatible</td><td>Subida a la nube / pago mensual</td><td>No compatible</td></tr>
               <tr><td>Scrub fotograma a fotograma</td><td class="col-jogclip">✅ Rueda jog táctil</td><td>Slider salta 20-40 s</td><td>Caché enorme y cierres</td><td>Solo slider básico</td></tr>
               <tr><td>Recorte multi-segmento</td><td class="col-jogclip">✅ Passthrough + modo exacto</td><td>Un solo trim lento</td><td>Recodifica y pierde calidad</td><td>Sin recorte</td></tr>
               <tr><td>Bucle espejo 0.1x + exportar</td><td class="col-jogclip">✅ Espejo en vivo y MP4</td><td>Sin espejo ni A-B</td><td>Proyecto pesado</td><td>Solo reproducción</td></tr>
@@ -309,7 +330,7 @@
               <li><span><code>.jpg</code> SDR ilimitados y <strong>2 pruebas</strong> HDR 10 bits <code>.heic</code></span></li>
               <li><span>Entregas con borrado individual (sin bloqueo de bóveda)</span></li>
               <li><span>Hasta 3 vídeos en bóveda Face ID · layouts Duo e iPad</span></li>
-            </ul>
+            <li><span>Vista previa gratuita de un solo ROI, seguimiento bidireccional A–B, anclas 📌 manuales y fotos SDR recortadas ilimitadas de un solo ROI</span></li></ul>
           </div>
           <div class="card card-highlight">
             <span class="plan-pill">Compra única - Tuyo para siempre</span>
@@ -323,7 +344,7 @@
               <li><span><code>.heic</code> HDR 10 bits ilimitados y ráfaga de <strong>5 fotogramas</strong></span></li>
               <li><span>Limpieza GPS con recibo verificado · Entregas <strong>Limpiar todo</strong></span></li>
               <li><span>Bóveda Face ID ilimitada y marcadores A–B con nombre</span></li>
-            </ul>
+            <li><span>Exportación de vídeo ROI con seguimiento (autoencuadre 9:16, foco dinámico, mosaico/desenfoque móvil), fotos ROI HDR 4K de 10 bits y guardado doble en un toque (ROI + fotograma completo)</span></li></ul>
             <div style="margin-top: 20px;">
               <a class="btn btn-primary" style="width: 100%;" href="https://apps.apple.com/app/id6844336133" target="_blank" rel="noopener noreferrer">
                 <span>Descargar en App Store (iOS)</span>
@@ -344,6 +365,10 @@
           <div class="faq-body"><p>Guarda hasta <strong>5 fotogramas seguidos</strong> en una acción (baile o swing) preservando 10 bits si la fuente es HDR.</p></div>
         </details>
 
+                <details class="faq-item">
+          <summary>¿Cómo funciona el seguimiento IA v1.0.9 entre Gratis y Pro?</summary>
+          <div class="faq-body"><p>En Gratis puedes dibujar cualquier ROI, ejecutar el seguimiento bidireccional A–B completo con anclas 📌 manuales y guardar fotos recortadas SDR ilimitadas de una sola imagen. Pro desbloquea la exportación de vídeo ROI con seguimiento acelerada por hardware, efectos de foco/mosaico en fotos, fotos ROI HDR 4K de 10 bits, ráfaga con seguimiento de hasta 5 fotogramas y guardado doble ROI + fotograma completo en un toque.</p></div>
+        </details>
         <div class="sovereignty-banner" id="privacy">
           🛡️ <strong>Privacidad offline y divulgación honesta</strong>: JogClip no recopila datos (App Store <code>Data Not Collected</code>). La limpieza GPS quita metadatos del contenedor; el OSD de dashcam en píxeles no se altera. Contacto: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>.
           <a href="./privacy.html">Privacidad</a> · <a href="./support.html" id="faq">Soporte y FAQ</a> · <a href="./terms.html">Términos</a>
@@ -361,7 +386,7 @@
         </div>
         <button type="button" class="modal-close" data-close-android-modal aria-label="Close">×</button>
       </div>
-      <p class="modal-lead">Mismo motor Kotlin Multiplatform EDL, snap a fotograma clave y SQLCipher con Jetpack Media3; validado en SM-A305. Android apunta a fase 3 (v1.5).</p>
+      <p class="modal-lead">Con el núcleo compartido Kotlin Multiplatform de v1.0.9, el motor verificado EDL, ajuste a fotograma clave y SQLCipher junto con Jetpack Media3 por hardware y seguimiento ROI bidireccional — validado con grabación burn-in de 5 pistas en un Samsung SM-A3051 físico. Android apunta a la fase 3 (v1.5).</p>
       <div class="modal-steps">
         <div class="modal-step">
           <div class="modal-step-tag">Sin cuenta - Email directo</div>

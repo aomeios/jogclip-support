@@ -48,14 +48,14 @@
     <div class="container">
       <div class="page-header">
         <h1>JogClip プライバシーポリシー</h1>
-        <p>最終更新日：2026-12-08 ・ 対象アプリ：JogClip（iOS、Bundle ID <code>com.chris.jogclip</code>）・ お問い合わせ：<code>aomeios.support@gmail.com</code></p>
+        <p>最終更新日：2026-12-18 ・ 対象アプリ：JogClip（iOS、Bundle ID <code>com.chris.jogclip</code>）・ お問い合わせ：<code>aomeios.support@gmail.com</code></p>
       </div>
       <article class="prose">
         <h2>1. 要約：個人データの収集ゼロ（Data Not Collected）</h2>
         <p>JogClip は<strong>100%端末内オフラインで完結する動画ユーティリティ</strong>です。<strong>アカウント登録不要、個人データの収集ゼロ、外部サーバーへの動画送信ゼロ、広告SDK・追跡アナリティクスSDKの組み込みゼロ</strong>で設計されており、App Store プライバシー表示は<strong>「データ収集なし（Data Not Collected）」</strong>として公開されています。</p>
 
         <h2>2. 端末内純正チップによるメディア処理</h2>
-        <p>コマ送り再生、キーフレーム走査、最大24枚のサムネイルキャッシュ、無劣化パススルー出力、VideoToolbox ハードウェア反転出力、10-bit HEIF 静止画切り出しのすべては、お客様がシステムピッカー（写真／ファイル）で明示的に選択した端末内ファイルに対してのみ実行されます。</p>
+        <p>コマ送り再生、キーフレーム走査、最大24枚のサムネイルキャッシュ、無劣化パススルー出力、VideoToolbox ハードウェア出力、10-bit HEIF 静止画切り出し、そして v1.0.9 の双方向9:16被写体モーション追尾・スポットライト枠取り・モザイク／ぼかし消去はすべて、お客様の iPhone／iPad 上で Apple 純正フレームワーク（<code>AVFoundation</code>、<code>VideoToolbox</code>、<code>CoreImage</code>、<code>ImageIO</code>、<code>Vision</code>）により実行されます。双方向被写体追尾、スポットライト、モザイク消去は Apple Silicon 上で100%端末内処理され、クラウド送信や外部AIサーバーへの送信は一切ありません（<strong>データ収集なし / Data Not Collected</strong>）。対象ファイルはシステムピッカー（写真／ファイル）で明示的に選択した端末内ファイルのみです。</p>
 
         <h2>3. GPS位置情報メタデータ削除と焼き込み文字に関する明示</h2>
         <p>書き出し時に位置情報削除を有効にすると、コンテナ内の <code>ISO6709</code> GPS座標および端末タグを除去し、端末内で出力ファイルを再検証して残り0件を確認した上で検証レシートを表示します。<strong>制限事項の明示：</strong>本機能はファイル内部のメタデータのみを削除するものであり、ドラレコ等の映像ピクセルに直接焼き込まれた文字情報は変更しません。</p>

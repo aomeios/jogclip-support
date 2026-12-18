@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
-  <title>JogClip - Tactile Jog Player, Mirror AB Loop & Lossless Video Cutter</title>
-  <meta name="description" content="JogClip is a 100% offline iOS tactile jog-wheel video player, 0.1x-4.0x mirror A-B looper, lossless multi-segment 4K HDR clipper, 10-bit HEIC frame grabber, verified GPS metadata scrubber, and Face ID encrypted workspace. Pro is a one-time purchase.">
+  <title>JogClip v1.0.9 - On-Device 9:16 AI Object Tracking, Spotlight &amp; Mosaic Video Editor</title>
+  <meta name="description" content="JogClip v1.0.9 is a 100% offline iOS video player with on-device Vision bidirectional 9:16 AI object motion tracking, dynamic spotlight &amp; moving mosaic redact, a tactile 360° jog wheel, 0.1x–4.0x mirror A-B loop, 0.5s lossless cuts, 10-bit 4K HDR stills, a verified 0-GPS receipt, and a Face ID encrypted vault. Pro is a one-time purchase.">
   <link rel="canonical" href="https://aomeios.github.io/jogclip-support/">
   <link rel="alternate" hreflang="zh-Hant" href="https://aomeios.github.io/jogclip-support/zh/">
   <link rel="alternate" hreflang="en" href="https://aomeios.github.io/jogclip-support/en/">
@@ -56,9 +56,9 @@
         <div class="hero-icon-wrap">
           <img src="./assets/icon.png" alt="JogClip App Icon" class="hero-icon">
         </div>
-        <div><span class="eyebrow">v1.0.6 · Built-in 1080p Dance &amp; Sports Demos · 16×16 Grid · Pro Crosshairs · One-Time Purchase</span></div>
+        <div><span class="eyebrow">v1.0.9 · On-Device AI 9:16 Object Tracking · Spotlight &amp; Mosaic · 16×16 Grid · One-Time Purchase</span></div>
         <h1>Find the exact frame in your video.<br><span class="accent-text">Review the cut and preview your finished clip.</span></h1>
-        <p class="hero-sub">Built for dancers, athletes, GoPro/DJI action creators, fancam collectors, and dashcam owners. Spin the haptic jog wheel to land on the exact millisecond, loop mirrored choreography at 0.1x pitch-preserved slow motion, export lossless highlights or mirrored practice videos, grab 10-bit 4K HDR stills, and strip hidden GPS tags with a verified clean receipt.</p>
+        <p class="hero-sub">Built for dancers, athletes, GoPro/DJI action creators, fancam collectors, and dashcam owners. Spin the haptic jog wheel to land on the exact millisecond, loop mirrored choreography at 0.1x pitch-preserved slow motion, export lossless highlights or mirrored practice videos, grab 10-bit 4K HDR stills, and strip hidden GPS tags with a verified clean receipt. New in v1.0.9: draw a 9:16 ROI and let on-device Vision follow your subject bidirectionally from A to B and back, with an elliptical stage spotlight, moving mosaic/blur redaction, manual 📌 anchor pins, and dual ROI + Full Frame export — alongside the tactile 360° jog wheel, 0.5s lossless cuts and verified 0-GPS receipt.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://apps.apple.com/app/id6844336133" target="_blank" rel="noopener noreferrer">
             <span>Download on the App Store (iOS)</span>
@@ -103,6 +103,14 @@
                 <video data-jog-video muted loop playsinline preload="metadata" poster="./assets/demo-sports-poster.jpg" src="./assets/demo-sports.mp4"></video>
                 <div class="jog-grid-overlay is-on" aria-hidden="true"></div>
                 <div class="jog-crosshair-layer is-on" aria-hidden="true"></div>
+                <div class="jog-roi-layer is-on" data-roi-mode="crop" aria-hidden="true">
+                  <div class="jog-roi-backdrop"></div>
+                  <div class="jog-roi-box">
+                    <span class="jog-roi-badge" data-roi-badge>📌 9:16 AI TRACK</span>
+                    <span class="jog-roi-corner tl"></span><span class="jog-roi-corner tr"></span>
+                    <span class="jog-roi-corner bl"></span><span class="jog-roi-corner br"></span>
+                  </div>
+                </div>
               </div>
               <div class="jog-timeline-wrap">
                 <div class="jog-timeline-bar" aria-label="Timeline scrub">
@@ -123,6 +131,8 @@
                 <button type="button" class="jog-pill active" data-toggle-crosshairs>🎯 6 Crosshairs</button>
                 <button type="button" class="jog-pill" data-toggle-lock>🔒 Lock All</button>
                 <button type="button" class="jog-pill" data-toggle-ab>🔁 [A]–[B] Loop</button>
+                <button type="button" class="jog-pill active" data-toggle-roi>▣ 9:16 AI Track</button>
+                <button type="button" class="jog-pill" data-cycle-roi-mode>✨ Mode: Crop / Spot / Blur</button>
               </div>
               <div class="jog-controls-row jog-step-row">
                 <button type="button" class="jog-pill" data-step-frame="-1">−1F</button>
@@ -148,18 +158,28 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <h2>Aurora Daylight Studio Deck for One-Hand Precision</h2>
-          <p>v1.0.6 adds built-in motion demos, a free 16×16 divisible grid, Fit/Fill immersive viewport, Deliveries delete &amp; Clear All, and native iPhone Duo &amp; iPad two-column layouts.</p>
+          <p>v1.0.9 adds on-device Vision bidirectional 9:16 object tracking with manual 📌 anchor pins and dual ROI + Full save, alongside the free 16×16 grid, 85%/100% Fit/Fill viewport, built-in open-source licenses sheet, Deliveries delete &amp; Clear All, and native iPhone Duo &amp; iPad two-column layouts.</p>
         </div>
         <div class="showcase-grid">
+          <div class="device-card" data-reveal>
+            <span class="badge-new">NEW · v1.0.9</span><br><img src="./assets/screen-roi-en.jpg" width="660" height="1434" alt="9:16 AI object tracking, spotlight and mosaic" loading="lazy">
+            <h3>9:16 AI Tracking, Spotlight &amp; Mosaic</h3>
+            <p>Bidirectional A–B Vision tracking, manual 📌 pins, spotlight framing, moving mosaic redact, and dual ROI + Full save.</p>
+          </div>
           <div class="device-card" data-reveal>
             <img src="./assets/screen-player-en.jpg" width="660" height="1434" alt="Tactile jog wheel with 24-slot timeline" loading="lazy">
             <h3>Jog Wheel &amp; 24-Slot Timeline</h3>
             <p>Coalesced scrubbing, ±1F steps, 85% large view, and 100% Fit/Fill immersive micro-jog.</p>
           </div>
           <div class="device-card" data-reveal>
+            <img src="./assets/screen-hdr-en.jpg" width="660" height="1434" alt="Lossless multi-cut and 10-bit 4K HDR stills" loading="lazy">
+            <h3>0.5s Lossless Cut &amp; 10-bit 4K HDR</h3>
+            <p>0.5s lossless multi-cut plus zero-tolerance 10-bit 4K HDR .heic stills preserving HLG/PQ highlights.</p>
+          </div>
+          <div class="device-card" data-reveal>
             <img src="./assets/screen-mirror-en.jpg" width="660" height="1434" alt="Mirror flip and 16x16 grid" loading="lazy">
             <h3>Mirror, Grid &amp; 6 Crosshairs</h3>
-            <p>Free 16×16 optical grid, up to six colorful joint crosshairs, and one-tap Lock All for analysis.</p>
+            <p>0.5x mirror A–B loop, free 16×16 optical grid, up to six colorful joint crosshairs, and one-tap Lock All. Mirrored MP4 export on Pro.</p>
           </div>
           <div class="device-card" data-reveal>
             <img src="./assets/screen-export-en.jpg" width="660" height="1434" alt="Dual-engine export and GPS receipt" loading="lazy">
@@ -169,7 +189,7 @@
           <div class="device-card" data-reveal>
             <img src="./assets/screen-vault-en.jpg" width="660" height="1434" alt="Face ID encrypted workspace" loading="lazy">
             <h3>Face ID Vault &amp; Wide Layouts</h3>
-            <p>SQLCipher workspace, iPhone Duo cover/unfold deck, and iPad native two-column browsing.</p>
+            <p>SQLCipher workspace with one-time purchase and zero lock-in, iPhone Duo cover/unfold deck, and iPad native two-column browsing.</p>
           </div>
         </div>
       </div>
@@ -221,7 +241,7 @@
         <div class="arch-box">
           <div class="section-header" style="margin-bottom: 18px;">
             <h2>100% Official Apple Silicon Media Pipeline (Zero FFmpeg)</h2>
-            <p>Video decoding, muxing and encoding use native Apple media frameworks.</p>
+            <p>Video decoding, muxing and encoding use official Apple Silicon frameworks — AVFoundation, VideoToolbox, CoreImage, ImageIO and Vision — for 100% on-device bidirectional A–B object tracking &amp; O(log N) hardware ROI composition, Zero FFmpeg, with a &lt; 120 MB memory footprint even on 15GB 4K60 timelines.</p>
           </div>
           <div class="engine-viz-grid">
             <div class="engine-viz-card" data-reveal>
@@ -278,6 +298,7 @@
           <table class="compare-table">
             <thead><tr><th>Capability</th><th class="col-jogclip">JogClip</th><th>Built-In Photos App</th><th>Cloud Subscription Editors</th><th>Mirror Dance Players</th></tr></thead>
             <tbody>
+              <tr><td>On-Device 9:16 AI Object Tracking, Spotlight &amp; Moving Mosaic</td><td class="col-jogclip">✅ Bidirectional A–B Vision tracking + manual 📌 pins &amp; dual ROI+Full save</td><td>Not supported</td><td>Cloud upload / monthly paywall</td><td>Not supported</td></tr>
               <tr><td>Frame-by-Frame Video Scrubbing</td><td class="col-jogclip">✅ Tactile Jog Wheel</td><td>Tiny slider jumps 20-40s</td><td>20-100GB cache bloat & OOM</td><td>Basic slider only</td></tr>
               <tr><td>Multi-Segment Trim & Excise Waste</td><td class="col-jogclip">✅ Lossless Passthrough + Exact Mode</td><td>Single trim only, slow save</td><td>Full re-encode & quality loss</td><td>No video trimming</td></tr>
               <tr><td>Mirror 0.1x AB Loop + Mirrored Export</td><td class="col-jogclip">✅ Both live mirror & hardware MP4 export</td><td>No mirror or AB loop</td><td>Heavy project timeline setup</td><td>Playback only, cannot export</td></tr>
@@ -309,7 +330,7 @@
               <li><span>Unlimited SDR <code>.jpg</code> stills &amp; <strong>2 lifetime trial</strong> 10-bit 4K HDR <code>.heic</code> grabs</span></li>
               <li><span>Deliveries preview with single-item delete (workspace videos never held hostage)</span></li>
               <li><span>Up to 3 videos in Face ID Encrypted Workspace · iPhone Duo &amp; iPad layouts</span></li>
-            </ul>
+            <li><span>Free single-ROI canvas preview, bidirectional A–B object tracking, manual 📌 anchor pins &amp; unlimited single SDR ROI-cropped stills</span></li></ul>
           </div>
           <div class="card card-highlight">
             <span class="plan-pill">One-Time Purchase - Own Forever</span>
@@ -323,7 +344,7 @@
               <li><span>Unlimited 10-bit 4K HDR <code>.heic</code> stills &amp; <strong>5-frame batch</strong> burst</span></li>
               <li><span>Container GPS scrub with Verified Clean Receipt · Deliveries <strong>Clear All</strong></span></li>
               <li><span>Unlimited Face ID workspace videos &amp; named A–B cue bookmarks</span></li>
-            </ul>
+            <li><span>Tracked ROI video export (9:16 auto-follow, dynamic spotlight, moving mosaic/blur), 10-bit 4K HDR ROI stills &amp; 1-tap Dual Save (ROI + Full Frame)</span></li></ul>
             <div style="margin-top: 20px;">
               <a class="btn btn-primary" style="width: 100%;" href="https://apps.apple.com/app/id6844336133" target="_blank" rel="noopener noreferrer">
                 <span>Download on the App Store (iOS)</span>
@@ -344,6 +365,10 @@
           <div class="faq-body"><p>After Pro unlock, tap batch still capture to save up to <strong>5 consecutive frames</strong> in one action (great for dance combos or swing sequences) while preserving 10-bit HDR when the source is HDR.</p></div>
         </details>
 
+                <details class="faq-item">
+          <summary>How does v1.0.9 AI Object Tracking work across Free and Pro?</summary>
+          <div class="faq-body"><p>Free users can draw any ROI, run full bidirectional A–B tracking with manual 📌 anchor pins, and save unlimited single SDR cropped stills. Pro unlocks hardware-accelerated tracked ROI video export, spotlight/mosaic still effects, 10-bit 4K HDR ROI stills, up to 5-frame tracked burst, and 1-tap ROI + Full Frame dual save.</p></div>
+        </details>
         <div class="sovereignty-banner" id="privacy">
           🛡️ <strong>100% Offline Privacy &amp; Honest Disclosure</strong>: JogClip collects zero data (App Store <code>Data Not Collected</code>). Container GPS scrubbing removes embedded file metadata tags only; pixels burned directly into video frames (such as dashcam OSD timestamps) are not altered without re-encoding. Contact: <a href="mailto:aomeios.support@gmail.com">aomeios.support@gmail.com</a>.
           <a href="./privacy.html">Privacy</a> · <a href="./support.html" id="faq">Support & FAQ</a> · <a href="./terms.html">Terms</a>
@@ -361,7 +386,7 @@
         </div>
         <button type="button" class="modal-close" data-close-android-modal aria-label="Close">×</button>
       </div>
-      <p class="modal-lead">Powered by the same verified Kotlin Multiplatform EDL, keyframe-snap, and SQLCipher engine paired with Jetpack Media3 hardware acceleration—with physical SM-A305 burn-in validation complete. JogClip for Android targets Phase 3 (v1.5).</p>
+      <p class="modal-lead">Powered by the v1.0.9 Kotlin Multiplatform shared core, verified EDL, keyframe-snap and SQLCipher engine paired with Jetpack Media3 hardware acceleration and bidirectional ROI tracking — validated via 5-track recorded burn-in on physical Samsung SM-A3051. JogClip for Android targets Phase 3 (v1.5).</p>
       <div class="modal-steps">
         <div class="modal-step">
           <div class="modal-step-tag">No Account Needed - Direct Email</div>

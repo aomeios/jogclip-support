@@ -59,7 +59,7 @@
         "您好，我需要協助排查以下問題：",
         "",
         "• iOS 版本與裝置型號（如 iOS 18.4 / iPhone 16 Pro）：",
-        "• JogClip 版本號（如 1.0.1）：",
+        "• JogClip 版本號（如 1.0.9）：",
         "• 影片格式／解析度（如 iPhone 4K60 HDR / 行車記錄器 MP4）：",
         "• 操作模式與重現步驟：",
         "",
@@ -72,7 +72,7 @@
         "以下の内容についてサポートをお願いします：",
         "",
         "・iOS バージョンと端末モデル（例：iOS 18.4 / iPhone 16 Pro）：",
-        "・JogClip バージョン（例：1.0.1）：",
+        "・JogClip バージョン（例：1.0.9）：",
         "・動画形式・解像度（例：4K60 HDR / ドラレコ MP4）：",
         "・操作モードと再現手順：",
         "",
@@ -85,7 +85,7 @@
         "다음 내용으로 지원을 요청드립니다:",
         "",
         "• iOS 버전 및 기기 모델(예: iOS 18.4 / iPhone 16 Pro):",
-        "• JogClip 버전(예: 1.0.1):",
+        "• JogClip 버전(예: 1.0.9):",
         "• 영상 형식·해상도(예: 4K60 HDR / 블랙박스 MP4):",
         "• 사용 모드 및 재현 단계:",
         "",
@@ -98,7 +98,7 @@
         "Hola, necesito ayuda con lo siguiente:",
         "",
         "• Versión de iOS y modelo del dispositivo (p. ej., iOS 18.4 / iPhone 16 Pro):",
-        "• Versión de JogClip (p. ej., 1.0.1):",
+        "• Versión de JogClip (p. ej., 1.0.9):",
         "• Formato y resolución del video (p. ej., 4K60 HDR / MP4 de dashcam):",
         "• Modo de uso y pasos para reproducir:",
         "",
@@ -111,7 +111,7 @@
         "Hello JogClip Support,",
         "",
         "- iOS Version & Device Model (e.g., iOS 18.4 / iPhone 16 Pro):",
-        "- JogClip Version (e.g., 1.0.1):",
+        "- JogClip Version (e.g., 1.0.9):",
         "- Source Video Format (e.g., 4K60 Dolby Vision / GoPro HEVC / Dashcam MP4):",
         "- Trim Mode & Steps to Reproduce:",
         "",
@@ -200,6 +200,10 @@
       slow: false,
       grid: true,
       crosshairsOn: defaultScene === "sports",
+      roiOn: true,
+      roiMode: "crop",
+      roiAnchorOffsetX: 0,
+      draggingRoi: false,
       lock: false,
       ab: false,
       wheelDeg: 0,
@@ -219,6 +223,9 @@
     var frame = root.querySelector(".jog-video-frame");
     var gridLayer = root.querySelector(".jog-grid-overlay");
     var chLayer = root.querySelector(".jog-crosshair-layer");
+    var roiLayer = root.querySelector(".jog-roi-layer");
+    var roiBox = roiLayer ? roiLayer.querySelector(".jog-roi-box") : null;
+    var roiBadge = roiLayer ? roiLayer.querySelector("[data-roi-badge]") : null;
     var hudTime = root.querySelector("[data-hud-time]");
     var hudSpeed = root.querySelector("[data-hud-speed]");
     var hudMirror = root.querySelector("[data-hud-mirror]");
@@ -307,6 +314,19 @@
       syncUi();
     }
 
+
+    function roiBadgeLabel() {
+      if (pageLang === "zh") return state.roiMode === "spotlight" ? "📌 聚光追蹤" : state.roiMode === "mosaic" ? "📌 動態打碼" : "📌 9:16 AI 追蹤";
+      if (pageLang === "ja") return state.roiMode === "spotlight" ? "📌 スポットライト追尾" : state.roiMode === "mosaic" ? "📌 モザイク追尾" : "📌 9:16 AI 追尾";
+      if (pageLang === "ko") return state.roiMode === "spotlight" ? "📌 스포트라이트 추적" : state.roiMode === "mosaic" ? "📌 모자이크 추적" : "📌 9:16 AI 자동추적";
+      if (pageLang === "es") return state.roiMode === "spotlight" ? "📌 FOCO 9:16" : state.roiMode === "mosaic" ? "📌 MOSAICO 9:16" : "📌 9:16 AUTO";
+      return state.roiMode === "spotlight" ? "📌 9:16 SPOTLIGHT" : state.roiMode === "mosaic" ? "📌 9:16 MOSAIC" : "📌 9:16 AI TRACK";
+    }
+    function applyRoiVisual() {
+      if (roiLayer) { roiLayer.classList.toggle("is-on", state.roiOn); roiLayer.setAttribute("data-roi-mode", state.roiMode); roiLayer.style.display = state.roiOn ? "" : "none"; }
+      if (roiBadge) roiBadge.textContent = roiBadgeLabel();
+    }
+
     function syncUi() {
       if (frame) frame.setAttribute("data-mirror", state.mirror ? "true" : "false");
       if (gridLayer) {
@@ -330,6 +350,7 @@
           : pills[pi].getAttribute("data-toggle-grid") !== null ? "grid"
           : pills[pi].getAttribute("data-toggle-crosshairs") !== null ? "crosshairsOn"
           : pills[pi].getAttribute("data-toggle-lock") !== null ? "lock"
+          : pills[pi].getAttribute("data-toggle-roi") !== null ? "roiOn"
           : pills[pi].getAttribute("data-toggle-ab") !== null ? "ab" : null;
         if (key) pills[pi].classList.toggle("active", !!state[key]);
       }
@@ -338,6 +359,7 @@
         tabs[ti].classList.toggle("active", tabs[ti].getAttribute("data-demo-scene") === state.scene);
       }
       renderCrosshairs();
+      applyRoiVisual();
       applyWheelVisual();
     }
 
@@ -394,6 +416,13 @@
         var b = video.duration * 0.65;
         if (t >= b) video.currentTime = a;
       }
+      if (roiBox && roiLayer && state.roiOn) {
+        var dur = video.duration || 4;
+        var phase = (video.currentTime % dur) / dur;
+        var autoX = state.scene === "sports" ? (45 + 11 * Math.sin(phase * Math.PI * 2)) : (51 - 12 * Math.sin(phase * Math.PI * 2));
+        var finalX = Math.max(18, Math.min(82, displayX(autoX) + state.roiAnchorOffsetX));
+        roiBox.style.left = finalX + "%";
+      }
       if (hudTime) hudTime.textContent = formatTimecode(t, state.fps);
       if (playhead) playhead.style.left = (t / video.duration) * 100 + "%";
       rafId = requestAnimationFrame(hudTick);
@@ -422,6 +451,31 @@
     bindToggle("data-toggle-crosshairs", "crosshairsOn");
     bindToggle("data-toggle-lock", "lock");
     bindToggle("data-toggle-ab", "ab");
+    var roiToggle = root.querySelector("[data-toggle-roi]");
+    if (roiToggle) roiToggle.addEventListener("click", function () { state.roiOn = !state.roiOn; syncUi(); });
+    var roiCycle = root.querySelector("[data-cycle-roi-mode]");
+    if (roiCycle) roiCycle.addEventListener("click", function () {
+      state.roiOn = true;
+      state.roiMode = state.roiMode === "crop" ? "spotlight" : state.roiMode === "spotlight" ? "mosaic" : "crop";
+      syncUi();
+    });
+    if (roiBox && frame) {
+      var roiDragStartX = 0; var roiDragStartOffset = 0;
+      roiBox.addEventListener("pointerdown", function (e) {
+        state.draggingRoi = true; roiDragStartX = e.clientX; roiDragStartOffset = state.roiAnchorOffsetX;
+        if (roiBox.setPointerCapture) { try { roiBox.setPointerCapture(e.pointerId); } catch (_) {} }
+        e.preventDefault();
+      });
+      roiBox.addEventListener("pointermove", function (e) {
+        if (!state.draggingRoi) return;
+        var rect = frame.getBoundingClientRect();
+        var deltaPct = rect.width ? ((e.clientX - roiDragStartX) / rect.width) * 100 : 0;
+        state.roiAnchorOffsetX = Math.max(-28, Math.min(28, roiDragStartOffset + deltaPct));
+      });
+      function endRoiDrag() { state.draggingRoi = false; }
+      roiBox.addEventListener("pointerup", endRoiDrag);
+      roiBox.addEventListener("pointercancel", endRoiDrag);
+    }
 
     var playBtn = root.querySelector("[data-toggle-play]");
     if (playBtn) {
